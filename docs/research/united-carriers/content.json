@@ -1,0 +1,452 @@
+{
+ "news": [
+  {
+   "t": "Cyclone Arnab Disrupts India's Transport Network as Severe Weather Threatens Ports, Airports and Rail Services",
+   "h": "/insights/cyclone-arnab-disrupts-indias-transport-network-as-severe-weather-threatens-ports-airports-and-rail-services"
+  },
+  {
+   "t": "Government extends RELIEF scheme as low-margin exports struggle amid West Asia crisis",
+   "h": "/insights/government-extends-relief-scheme-as-low-margin-exports-struggle-amid-west-asia-crisis"
+  },
+  {
+   "t": "Typhoon Champi: Ningbo Port Prepares for Potential Container Shipping Disruptions",
+   "h": "/insights/typhoon-champi-ningbo-port-prepares-for-potential-container-shipping-disruptions"
+  }
+ ],
+ "dropdown": [
+  {
+   "t": "HomeHome",
+   "h": "/"
+  },
+  {
+   "t": "AboutAbout",
+   "h": "/about"
+  },
+  {
+   "t": "ServicesServices",
+   "h": "/services"
+  },
+  {
+   "t": "IndustriesIndustries",
+   "h": "/industries"
+  },
+  {
+   "t": "InsightsInsights",
+   "h": "/insights"
+  },
+  {
+   "t": "CareersCareers",
+   "h": "/careers"
+  },
+  {
+   "t": "CommunityCommunity",
+   "h": "/community"
+  },
+  {
+   "t": "ContactContact",
+   "h": "/contact"
+  },
+  {
+   "t": "Connect with us:",
+   "h": null
+  },
+  {
+   "t": "contact@unitedcarriers.comcontact@unitedcarriers.com",
+   "h": "mailto:contact@unitedcarriers.com"
+  }
+ ],
+ "headerLinks": [
+  "/about",
+  "/services",
+  "/industries",
+  "/insights",
+  "/careers",
+  "/contact"
+ ],
+ "heroBtns": [
+  [
+   "Work with us",
+   "/contact"
+  ],
+  [
+   "Work with us",
+   "/contact"
+  ],
+  [
+   "Talk with us",
+   "/contact"
+  ],
+  [
+   "Our services",
+   "/services"
+  ],
+  [
+   "Learn more about us",
+   "/about"
+  ],
+  [
+   "Our Services",
+   "/services"
+  ]
+ ],
+ "services": [
+  {
+   "title": "Air freight",
+   "desc": "Express, priority, and deferred options across global trade lanes — managed end to end for speed and schedule integrity.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4bf_Air%20freight.png"
+  },
+  {
+   "title": "Ocean Freight",
+   "desc": "FCL, LCL, and specialised cargo movements, with structured carrier selection and routing for cost and reliability.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4e6_Sea%20freight.png"
+  },
+  {
+   "title": "Customs Brokerage",
+   "desc": "In-house licensed brokerage covering classification, compliance, and quarantine — full control, no outsourcing.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4c0_Custom%20Brokerage.png"
+  },
+  {
+   "title": "Warehousing and 3PL",
+   "desc": "Scalable storage, pick and pack, and distribution — fully integrated with freight and transport operations.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4d2_Warehousing%20and%203PL.png"
+  },
+  {
+   "title": "Project Cargo",
+   "desc": "Specialist handling for oversized and complex shipments — from permits to engineered load configurations.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4d3_Project%20Cargo.png"
+  },
+  {
+   "title": "Domestic & Interstate Transport",
+   "desc": "Local, metro, and interstate transport managed for consistent service levels and full delivery visibility.",
+   "ic": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4d4_Domestic%20%26%20Interstate%20Transport.png"
+  }
+ ],
+ "serviceSub": "From air to sea, from customs clearance to final delivery, we bring decades of expertise across every freight discipline.Our integrated service network means one partner, one point of contact, and total visibility from origin to destination.",
+ "serviceSubDesc": "With every service under one roof and one accountable team, your supply chain moves the way your business demands: predictably, transparently, and without excuses.",
+ "introDesc": "With every service under one roof and one accountable team, your supply chain moves the way your business demands: predictably, transparently, and without excuses.That means no finger-pointing between vendors. No delays lost in handoffs. Just one team, accountable from origin to destination.",
+ "testi": [
+  {
+   "text": "Thomas MunroDirectoratPicha GroupMy business wouldn't function without this team. Extremely talented with immense experience tailoring each consignment based on its merits. We have our dedicated account managers that know our business, are responsive and provide personalised serviced which we never had with bigger companies.UC for the win.",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a6310ffd24ad253c4c07875_Thomas%20Munro.webp"
+  },
+  {
+   "text": "Francis FungAPAC Supply Chain Operations Director, US Fortune 500 Telecom and Communications SupplieratCommscopeAs a first time supplier shipping equipment to support one of the major Australian infrastructure project I came up against uncharted territories. It was a three months discovery and mobilization period until the first shipment left its origin airborne for Melbourne. Looking back I really appreciate Chris effort in helping a potential customer to understand what are required and how to go about the execution. Our first time right delivery to my Customer's 3PL was no coincident. It was Chris' relentless attention to details and pro-active monitoring of the process that ensured a smooth dock to dock delivery. I would like to offer Chris my most sincere congratulation in his new venture with United Carriers.",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a63110bc160ac22ae4063f9_Francis%20Fung.webp"
+  },
+  {
+   "text": "Alex HughesSenior ManagementatFactory XI worked closely with Chris over several years to build a seamless, cost effective supply chain for one of Australia's s largest fashion retail companies. Chris' knowledge and passion for the industry was apparent from day one. As anyone who works in logistics understands, your freight parter is more than just a service provider, they are an integral part of your business. Chris was not only able to help us streamline our operations throughout Asia and shorten our time to market, but through his willingness to negotiate great rates on our behalf, also provide significant cost savings. For anyone looking for a freight agent who is always available and ready to assist in anyway possible, then I cannot recommend Chris Lebon and United Carriers any higher.‍",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a63111368d3763e4ad5f708_Alex%20Hughes.webp"
+  }
+ ],
+ "partnerGroups": [
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item",
+  "home-partners-item w-dyn-item"
+ ],
+ "partnersImgs": [
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e643_State%3DDefault%2C%20Logo%3D20.png",
+   "alt": "Air china"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e655_State%3DHover%2C%20Logo%3D20.png",
+   "alt": "Air china"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e62e_State%3DDefault%2C%20Logo%3D23.png",
+   "alt": "Vietnam Airlines"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e62b_State%3DHover%2C%20Logo%3D23.png",
+   "alt": "Vietnam Airlines"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e641_State%3DDefault%2C%20Logo%3D33.png",
+   "alt": "British airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e62d_State%3DHover%2C%20Logo%3D33.png",
+   "alt": "British airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e616_State%3DDefault%2C%20Logo%3D32.png",
+   "alt": "FUJI Airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e619_State%3DHover%2C%20Logo%3D32.png",
+   "alt": "FUJI Airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e62c_State%3DDefault%2C%20Logo%3D31.png",
+   "alt": "Malaysia"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e618_State%3DHover%2C%20Logo%3D31.png",
+   "alt": "Malaysia"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ec_State%3DDefault%2C%20Logo%3D30.png",
+   "alt": "China Southern"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e617_State%3DHover%2C%20Logo%3D30.png",
+   "alt": "China Southern"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5da_State%3DDefault%2C%20Logo%3D29.png",
+   "alt": "Qatar airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ef_State%3DHover%2C%20Logo%3D29.png",
+   "alt": "Qatar airways"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e601_State%3DDefault%2C%20Logo%3D28.png",
+   "alt": "China eastern"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ed_State%3DHover%2C%20Logo%3D28.png",
+   "alt": "China eastern"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e602_State%3DDefault%2C%20Logo%3D27.png",
+   "alt": "Qantars"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ee_State%3DHover%2C%20Logo%3D27.png",
+   "alt": "Qantars"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e604_State%3DDefault%2C%20Logo%3D26.png",
+   "alt": "Air new zealand"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e604_State%3DDefault%2C%20Logo%3D26.png",
+   "alt": "Air new zealand"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5d9_State%3DDefault%2C%20Logo%3D25.png",
+   "alt": "Etihad"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e603_State%3DHover%2C%20Logo%3D25.png",
+   "alt": "Etihad"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5c4_State%3DDefault%2C%20Logo%3D24.png",
+   "alt": "Cathay"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5c5_State%3DHover%2C%20Logo%3D24.png",
+   "alt": "Cathay"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5c3_State%3DDefault%2C%20Logo%3D22.png",
+   "alt": "Singapore airlines"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5c2_State%3DHover%2C%20Logo%3D22.png",
+   "alt": "Singapore airlines"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5d7_State%3DDefault%2C%20Logo%3D21.png",
+   "alt": "UNITED"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5d8_State%3DHover%2C%20Logo%3D21.png",
+   "alt": "UNITED"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5b0_State%3DDefault%2C%20Logo%3D19.png",
+   "alt": "Emirates"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a55af90daadc331c130fb74_Logo-1%20(1).png",
+   "alt": "Emirates"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ae_State%3DDefault%2C%20Logo%3D18.png",
+   "alt": "AIR INDIA"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5af_State%3DHover%2C%20Logo%3D18.png",
+   "alt": "AIR INDIA"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e59b_State%3DDefault%2C%20Logo%3D16.png",
+   "alt": "Thai"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e5ad_State%3DHover%2C%20Logo%3D16.png",
+   "alt": "Thai"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e640_State%3DDefault%2C%20Logo%3D17.png",
+   "alt": "OCOL"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e642_State%3DHover%2C%20Logo%3D17.png",
+   "alt": "OCOL"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e586_State%3DHover%2C%20Logo%3D15.png",
+   "alt": "Hamburg"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e599_State%3DDefault%2C%20Logo%3D15.png",
+   "alt": "Hamburg"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e571_State%3DDefault%2C%20Logo%3D14.png",
+   "alt": "ZIM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e598_State%3DHover%2C%20Logo%3D14.png",
+   "alt": "ZIM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e59a_State%3DDefault%2C%20Logo%3D13.png",
+   "alt": "CMA CGM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e570_State%3DHover%2C%20Logo%3D13.png",
+   "alt": "CMA CGM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e584_State%3DHover%2C%20Logo%3D12.png",
+   "alt": "Wallenius wilhelmsen"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e584_State%3DHover%2C%20Logo%3D12.png",
+   "alt": "Wallenius wilhelmsen"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e583_State%3DDefault%2C%20Logo%3D11.png",
+   "alt": "Sinotrans"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e585_State%3DHover%2C%20Logo%3D11.png",
+   "alt": "Sinotrans"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e657_State%3DDefault%2C%20Logo%3D10.png",
+   "alt": "NYK line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e658_State%3DHover%2C%20Logo%3D10.png",
+   "alt": "NYK line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e55b_State%3DDefault%2C%20Logo%3D9.png",
+   "alt": "K-line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e56f_State%3DHover%2C%20Logo%3D9.png",
+   "alt": "K-line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e549_State%3DDefault%2C%20Logo%3D8.png",
+   "alt": "COSCO"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e55d_State%3DHover%2C%20Logo%3D8.png",
+   "alt": "COSCO"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e55c_State%3DDefault%2C%20Logo%3D7.png",
+   "alt": "Evergreen line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e548_State%3DHover%2C%20Logo%3D7.png",
+   "alt": "Evergreen line"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e535_State%3DDefault%2C%20Logo%3D6.png",
+   "alt": "YANG MING"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e547_State%3DHover%2C%20Logo%3D6.png",
+   "alt": "YANG MING"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e533_State%3DDefault%2C%20Logo%3D5.png",
+   "alt": "PIL"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e534_State%3DHover%2C%20Logo%3D5.png",
+   "alt": "PIL"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e520_State%3DDefault%2C%20Logo%3D4.png",
+   "alt": "MSC"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e521_State%3DHover%2C%20Logo%3D4.png",
+   "alt": "MSC"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e50d_State%3DDefault%2C%20Logo%3D3.png",
+   "alt": "HMM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e51f_State%3DHover%2C%20Logo%3D3.png",
+   "alt": "HMM"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4fa_State%3DDefault%2C%20Logo%3D2.png",
+   "alt": "MAESK"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a55afaa0f77ea3a7b698c5a_Logo-3%20(1).png",
+   "alt": "MAESK"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4f8_State%3DDefault%2C%20Logo%3D1.png",
+   "alt": "APL"
+  },
+  {
+   "src": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a44eec1ed1af2c4c403e4f9_State%3DHover%2C%20Logo%3D1.png",
+   "alt": "APL"
+  }
+ ],
+ "ins": [
+  {
+   "text": "Asia|October 28, 2026Cyclone Arnab Disrupts India's Transport Network as Severe Weather Threatens Ports, Airports and Rail ServicesAsia",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6ae12ebc3a83dbd9dd3e5839_281026.webp",
+   "href": "/insights/cyclone-arnab-disrupts-indias-transport-network-as-severe-weather-threatens-ports-airports-and-rail-services"
+  },
+  {
+   "text": "Middle East & Africa |October 27, 2026Government extends RELIEF scheme as low-margin exports struggle amid West Asia crisisMiddle East & Africa",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6ae00cdb0635e82d768e90f7_271026.jpg",
+   "href": "/insights/government-extends-relief-scheme-as-low-margin-exports-struggle-amid-west-asia-crisis"
+  },
+  {
+   "text": "Asia Pacific|October 20, 2026Typhoon Champi: Ningbo Port Prepares for Potential Container Shipping DisruptionsAsia Pacific",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6ad6dfaee4df726c6b082524_champi.jpeg",
+   "href": "/insights/typhoon-champi-ningbo-port-prepares-for-potential-container-shipping-disruptions"
+  },
+  {
+   "text": "Asia Pacific|September 24, 2026China–Australia Ocean Freight: Rates Are Moving Higher — What Importers Should WatchAsia Pacific",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6ab48634d96f51e497f2b67e_240926.jpg",
+   "href": "/insights/china-australia-ocean-freight-rates-are-moving-higher----what-importers-should-watch"
+  },
+  {
+   "text": "Featured|September 15, 2026United Carriers & Christopher Lebon Named 2026 Local Business Awards FinalistsFeatured",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6aa8a6b8ef1f72717cd3bc13_2026_WMEL_LBA.jpeg",
+   "href": "/insights/insights-united-carriers-christopher-lebon-2026-local-business-awards-finalists"
+  },
+  {
+   "text": "Asia Pacific|September 8, 2026China Set to Open Pinglu Canal – Its New Shortcut to South-East AsiaAsia Pacific",
+   "img": "https://cdn.prod.website-files.com/6a44eec1ed1af2c4c403df68/6a9f7dd757d7a04392fd4aed_china%20short%20cut.jpg",
+   "href": "/insights/china-set-to-open-pinglu-canal---its-new-shortcut-to-south-east-asia"
+  }
+ ],
+ "faq": []
+}
