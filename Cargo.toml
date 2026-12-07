@@ -37,8 +37,8 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"
-# the symbol-name section is ~2.9 MB of a 3.3 MB wasm: drop it with `wasm-bindgen --remove-name-section`
-# (cargo-leptos runs wasm-opt instead), not `strip`, which also removes the target_features wasm-bindgen reads
+# cargo-leptos runs wasm-opt, which also drops the ~2.9 MB symbol-name section (do not use `strip`:
+# it removes the target_features section wasm-bindgen reads)
 
 [package.metadata.leptos]
 output-name = "united-carriers"

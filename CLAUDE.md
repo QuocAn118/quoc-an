@@ -3,13 +3,13 @@
 Single-page site rendered on the server by Leptos 0.8 (axum) and hydrated in the browser as WebAssembly.
 
 ## Commands
-- `bash scripts/build.sh` then `./target/release/united-carriers` — release build, serves http://127.0.0.1:3000 (run from the project root)
-- `cargo leptos watch` / `cargo leptos build --release` — same, with live reload, if cargo-leptos is installed (not on the Windows dev machine)
+- `cargo leptos watch` — dev server with live reload at http://127.0.0.1:3000
+- `cargo leptos build --release` then `./target/release/united-carriers` — release build (run from the project root)
 - `cargo test --features ssr` — unit tests (pure math/formatting)
 - `cargo clippy --features ssr` and `cargo clippy --lib --features hydrate --target wasm32-unknown-unknown`
 
-Windows (GNU toolchain): MinGW-w64 (`dlltool`, `as`) must be on PATH. If the home path has spaces, link with rustup's
-bundled gcc (`linker` + `-C link-self-contained=yes` in `~/.cargo/config.toml`) and set `[profile.dev] debug = 0`.
+Windows (GNU toolchain): MinGW-w64 must live in a path without spaces (here `C:\dev\mingw64`, on PATH) and be set as
+`linker` + `CC`/`CXX` in `~/.cargo/config.toml`; gcc breaks when its own install path contains a space.
 
 ## Layout
 - `src/main.rs` — axum server: `/` streams the page, everything else is a static file from `target/site`; adds compression + cache headers.
