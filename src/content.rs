@@ -1,21 +1,24 @@
 //! Page copy and links, kept in one place.
 
 pub const A: &str = "/sites/united-carriers";
-const SRC: &str = "https://unitedcarriers.com";
-
 /// Asset URL under `public/sites/united-carriers`.
 pub fn asset(path: &str) -> String {
     format!("{A}/{path}")
 }
 
-/// Out-of-scope routes stay on the source site.
+/// Link target for a site route. Contact and services live on this page; the rest are local routes.
+/// shortcut: subpages (/about, /insights/...) are not built yet and 404, add them before launch.
 pub fn src(path: &str) -> String {
-    if ["http", "mailto:", "tel:"].iter().any(|p| path.starts_with(p)) {
-        path.to_string()
-    } else {
-        format!("{SRC}{path}")
+    match path {
+        "/contact" => "#contact".into(),
+        "/services" => "#services".into(),
+        _ => path.into(),
     }
 }
+
+/// Placeholder contact details: replace with the real ones before launch.
+pub const EMAIL: &str = "contact@quocan.vn";
+pub const HOTLINE: &str = "+84 28 0000 0000";
 
 pub struct Link {
     pub label: &'static str,
@@ -73,7 +76,7 @@ pub const SERVICES: [Item; 6] = [
 
 pub const FEATURES: [Item; 3] = [
     Item { title: "Real-Time Freight Tracking", icon: "feature-icon-2.png", desc: "Know exactly where your cargo is at every milestone. Live visibility means faster decisions and zero guesswork." },
-    Item { title: "Global Network overage", icon: "feature-icon-1.png", desc: "From APAC lanes to international corridors, our partner network spans every major trade route your business relies on." },
+    Item { title: "Global Network Coverage", icon: "feature-icon-1.png", desc: "From APAC lanes to international corridors, our partner network spans every major trade route your business relies on." },
     Item { title: "24/7 Customer Support", icon: "feature-icon.png", desc: "Real people, always available. Whether it is a routine update or an urgent issue, we pick up the phone and we own the outcome." },
 ];
 
@@ -89,35 +92,39 @@ pub struct Testimonial {
     pub name: &'static str,
     pub role: &'static str,
     pub company: &'static str,
-    pub img: &'static str,
     /// Paragraphs.
     pub quote: &'static [&'static str],
 }
 
+impl Testimonial {
+    /// "Linh Tran" -> "LT", shown in place of a photo.
+    pub fn initials(&self) -> String {
+        self.name.split_whitespace().filter_map(|w| w.chars().next()).collect()
+    }
+}
+
+// Sample quotes from fictional customers: replace with real, approved testimonials.
 pub const TESTIMONIALS: [Testimonial; 3] = [
     Testimonial {
-        name: "Thomas Munro",
-        role: "Director",
-        company: "Picha Group",
-        img: "thomas-munro.webp",
+        name: "Linh Tran",
+        role: "Operations Director",
+        company: "Saigon Home Goods",
         quote: &[
-            "My business wouldn't function without this team. Extremely talented with immense experience tailoring each consignment based on its merits. We have our dedicated account managers that know our business, are responsive and provide personalised serviced which we never had with bigger companies.",
-            "UC for the win.",
+            "Quoc An runs our inbound freight from China and Korea end to end. One account manager knows our business, answers the phone, and fixes problems before we even hear about them.",
+            "We stopped juggling five vendors the month we switched.",
         ],
     },
     Testimonial {
-        name: "Francis Fung",
-        role: "APAC Supply Chain Operations Director, US Fortune 500 Telecom and Communications Supplier",
-        company: "Commscope",
-        img: "francis-fung.webp",
-        quote: &["As a first time supplier shipping equipment to support one of the major Australian infrastructure project I came up against uncharted territories. It was a three months discovery and mobilization period until the first shipment left its origin airborne for Melbourne. Looking back I really appreciate Chris effort in helping a potential customer to understand what are required and how to go about the execution. Our first time right delivery to my Customer's 3PL was no coincident. It was Chris' relentless attention to details and pro-active monitoring of the process that ensured a smooth dock to dock delivery. I would like to offer Chris my most sincere congratulation in his new venture with United Carriers."],
+        name: "Daniel Koh",
+        role: "Regional Supply Chain Manager, Consumer Electronics",
+        company: "Northwind Devices",
+        quote: &["Our first project shipment into Vietnam had tight customs windows and oversized cargo. The Quoc An team mapped every permit and handoff in advance, tracked the cargo daily, and delivered dock to dock without a single surprise. That kind of attention is rare in this industry."],
     },
     Testimonial {
-        name: "Alex Hughes",
-        role: "Senior Management",
-        company: "Factory X",
-        img: "alex-hughes.webp",
-        quote: &["I worked closely with Chris over several years to build a seamless, cost effective supply chain for one of Australia's s largest fashion retail companies. Chris' knowledge and passion for the industry was apparent from day one. As anyone who works in logistics understands, your freight parter is more than just a service provider, they are an integral part of your business. Chris was not only able to help us streamline our operations throughout Asia and shorten our time to market, but through his willingness to negotiate great rates on our behalf, also provide significant cost savings. For anyone looking for a freight agent who is always available and ready to assist in anyway possible, then I cannot recommend Chris Lebon and United Carriers any higher."],
+        name: "Mai Nguyen",
+        role: "Head of Procurement",
+        company: "Lotus Apparel",
+        quote: &["We moved our garment exports to Quoc An two seasons ago. They shortened our lead time to Europe, negotiated better ocean rates on our behalf, and kept compliance paperwork clean across every lane. For a fashion business where timing is everything, they have become part of our team."],
     },
 ];
 
@@ -134,7 +141,7 @@ pub const INSIGHTS: [Insight; 6] = [
     Insight { date: "October 27, 2026", region: "Middle East & Africa", img: "271026.jpg", title: NEWS[1].title, href: NEWS[1].href },
     Insight { date: "October 20, 2026", region: "Asia Pacific", img: "champi.jpeg", title: NEWS[2].title, href: NEWS[2].href },
     Insight { date: "September 24, 2026", region: "Asia Pacific", img: "240926.jpg", title: "China–Australia Ocean Freight: Rates Are Moving Higher — What Importers Should Watch", href: "/insights/china-australia-ocean-freight-rates-are-moving-higher----what-importers-should-watch" },
-    Insight { date: "September 15, 2026", region: "Featured", img: "2026_wmel_lba.jpeg", title: "United Carriers & Christopher Lebon Named 2026 Local Business Awards Finalists", href: "/insights/insights-united-carriers-christopher-lebon-2026-local-business-awards-finalists" },
+    Insight { date: "September 15, 2026", region: "Featured", img: "intro-thumb.jpg", title: "Quoc An Opens a Dedicated Cross-Border Trucking Lane Between Hanoi and Southern China", href: "/insights/quoc-an-cross-border-trucking-lane-hanoi-southern-china" },
     Insight { date: "September 8, 2026", region: "Asia Pacific", img: "china-short-cut.jpg", title: "China Set to Open Pinglu Canal – Its New Shortcut to South-East Asia", href: "/insights/china-set-to-open-pinglu-canal---its-new-shortcut-to-south-east-asia" },
 ];
 
@@ -155,10 +162,10 @@ pub const FOOTER_SERVICES: [&str; 12] = [
 ];
 
 pub const OFFICES: [Link; 4] = [
-    Link { label: "Australia", href: "https://maps.app.goo.gl/Wo3HTZ3bHKgvpLSf6" },
-    Link { label: "New Zealand", href: "https://maps.app.goo.gl/MY72RWDvzi98ctQH8" },
-    Link { label: "Hong Kong", href: "https://maps.app.goo.gl/dVjZ1Tj1mA3hvyz57" },
-    Link { label: "China", href: "https://maps.app.goo.gl/LGkpAa58xsu5PNyE8" },
+    Link { label: "Vietnam", href: "https://maps.google.com/?q=Ho+Chi+Minh+City" },
+    Link { label: "Singapore", href: "https://maps.google.com/?q=Singapore" },
+    Link { label: "Hong Kong", href: "https://maps.google.com/?q=Hong+Kong" },
+    Link { label: "China", href: "https://maps.google.com/?q=Shenzhen" },
 ];
 
 pub const LEGAL: [Link; 6] = [
@@ -166,11 +173,11 @@ pub const LEGAL: [Link; 6] = [
     Link { label: "Payment Policy", href: "/payment-policy" }, Link { label: "Delivery Policy", href: "/delivery-shipping-policy" }, Link { label: "Refund & Returns Policy", href: "/refund-returns-policy" },
 ];
 
-/// (label, icon, href)
+/// (label, icon, href). shortcut: no social accounts yet, links go nowhere until they exist.
 pub const SOCIALS: [(&str, &str, &str); 3] = [
-    ("LinkedIn", "social-linkedin.svg", "https://www.linkedin.com/company/united-carriers-apac/"),
-    ("Instagram", "social-instagram.svg", "https://www.instagram.com/unitedcarriersofficial"),
-    ("Facebook", "social-facebook.svg", "https://www.facebook.com/UnitedCarriersOfficial"),
+    ("LinkedIn", "social-linkedin.svg", "#"),
+    ("Instagram", "social-instagram.svg", "#"),
+    ("Facebook", "social-facebook.svg", "#"),
 ];
 
 pub const PAYMENTS: [&str; 9] = ["visa", "mastercard", "discover", "amex", "diners", "jcb", "unionpay", "applepay", "other"];

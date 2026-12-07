@@ -56,7 +56,7 @@ pub fn Header() -> impl IntoView {
             data-hidden=move || hidden.get().to_string()
         >
             <div class="uc-container uc-header-inner">
-                <a href="/" class="uc-header-logo" aria-label="United Carriers home">
+                <a href="/" class="uc-header-logo" aria-label="Quoc An home">
                     <Img src=asset("img/logo.svg") priority=true />
                 </a>
 

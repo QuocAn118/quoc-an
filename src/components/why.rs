@@ -122,7 +122,7 @@ pub fn Testimonials() -> impl IntoView {
                             view! {
                                 <li class="uc-testi-item">
                                     <div class="uc-testi-person">
-                                        <div class="uc-testi-avatar"><Img src=asset(&format!("img/{}", t.img)) alt=t.name /></div>
+                                        <div class="uc-testi-avatar uc-heading" aria-hidden="true">{t.initials()}</div>
                                         <p class="uc-heading uc-fs-16">{t.name}</p>
                                         <p class="uc-fs-14 uc-testi-role">{t.role} <br /> "at " {t.company}</p>
                                     </div>

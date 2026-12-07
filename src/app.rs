@@ -9,9 +9,9 @@ use crate::components::{
 };
 
 const FONTS: [&str; 3] = [
-    "/sites/united-carriers/fonts/btsteinhart-medium-subset.woff2",
-    "/sites/united-carriers/fonts/btsteinhart-bold-subset.woff2",
-    "/sites/united-carriers/fonts/helveticaneueroman-subset.woff2",
+    "/sites/united-carriers/fonts/space-grotesk-700-latin.woff2",
+    "/sites/united-carriers/fonts/space-mono-700-latin.woff2",
+    "/sites/united-carriers/fonts/arimo-400-latin.woff2",
 ];
 
 /// Page-wide smooth scrolling (the source runs Lenis with its defaults); skipped for reduced motion.
@@ -25,12 +25,12 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
             <head>
                 <meta charset="utf-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <title>"United Carriers | Global Freight Forwarding and Logistics"</title>
+                <title>"Quoc An | Global Freight Forwarding and Logistics"</title>
                 <meta
                     name="description"
-                    content="Freight forwarding, land transport, and customs brokerage, unified across APAC under one accountable team."
+                    content="Quoc An: freight forwarding, land transport, and customs brokerage across Vietnam and APAC, under one accountable team."
                 />
-                <link rel="icon" href="/favicon.ico" />
+                <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
                 {FONTS.map(|f| view! { <link rel="preload" href=f r#as="font" r#type="font/woff2" crossorigin="" /> })}
                 <link rel="stylesheet" href="/pkg/united-carriers.css" />
                 <script src="/vendor/lenis.min.js" defer></script>

@@ -36,7 +36,7 @@ pub fn Hero() -> impl IntoView {
                             <span class="uc-line"><span class="uc-reveal" style="--d:0.46s">"journey"</span></span>
                         </h1>
                         <p class="uc-fs-16 uc-hero-desc uc-reveal" style="--d:0.6s">
-                            "Freight forwarding, land transport, and customs brokerage, unified across APAC under one accountable team."
+                            "Freight forwarding, land transport, and customs brokerage, unified across Vietnam and APAC under one accountable team."
                         </p>
                         <div class="uc-hero-links uc-reveal" style="--d:0.7s">
                             <a href=src("/contact") class="uc-btn uc-btn-light"><span class="uc-mono uc-fs-12">"Talk with us"</span></a>

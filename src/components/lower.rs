@@ -1,8 +1,9 @@
 use leptos::prelude::*;
 
 use super::Img;
+use crate::motion::observe_intersection;
 use crate::content::{
-    FOOTER_COMPANY, FOOTER_INDUSTRIES, FOOTER_SERVICES, INSIGHTS, LEGAL, OFFICES, PAYMENTS, SOCIALS, asset, src,
+    EMAIL, FOOTER_COMPANY, FOOTER_INDUSTRIES, FOOTER_SERVICES, HOTLINE, INSIGHTS, LEGAL, OFFICES, PAYMENTS, SOCIALS, asset, src,
 };
 
 #[component]
@@ -81,9 +82,17 @@ pub fn Cta() -> impl IntoView {
 #[component]
 pub fn Footer() -> impl IntoView {
     let tab = RwSignal::new("industries");
+    // the marquee animation runs forever; pause it while the footer is off screen
+    let marquee = NodeRef::<leptos::html::Div>::new();
+    marquee.on_load(|el| {
+        let target = el.clone();
+        observe_intersection(&target, None, None, move |hit, _| {
+            let _ = if hit { el.remove_attribute("data-paused") } else { el.set_attribute("data-paused", "") };
+        });
+    });
 
     view! {
-        <footer class="uc-footer" data-theme="light">
+        <footer class="uc-footer" data-theme="light" id="contact">
             <div class="uc-container uc-footer-grid">
                 <p class="uc-fs-14 uc-medium uc-soft uc-footer-tagline">"One operator." <br /> "Every leg of the journey."</p>
                 <i class="uc-footer-line uc-footer-line-a"></i>
@@ -180,7 +189,7 @@ pub fn Footer() -> impl IntoView {
                             })
                             .collect_view()}
                     </div>
-                    <div class="uc-footer-marquee">
+                    <div class="uc-footer-marquee" node_ref=marquee>
                         // Recreated on tab change (React `key={tab}`), which restarts the CSS marquee animation.
                         {move || {
                             let (items, href) = if tab.get() == "industries" {
@@ -223,8 +232,8 @@ pub fn Footer() -> impl IntoView {
                 <div class="uc-footer-thumb"><Img src=asset("img/footer-thumb.jpg") /></div>
 
                 <div class="uc-footer-address">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Head Offfice"</p>
-                    <p class="uc-fs-16 uc-medium">"2A International Square," <br /> "Tullamarine VIC 3043, Australia."</p>
+                    <p class="uc-mono uc-fs-10 uc-footer-label">"Head Office"</p>
+                    <p class="uc-fs-16 uc-medium">"District 1," <br /> "Ho Chi Minh City, Vietnam."</p>
                     <a href=OFFICES[0].href target="_blank" rel="noreferrer" class="uc-fs-14 uc-medium uc-footer-direction">
                         "↪ " <u>"Direction on Google"</u>
                     </a>
@@ -247,9 +256,9 @@ pub fn Footer() -> impl IntoView {
 
                 <div class="uc-footer-contact">
                     <p class="uc-mono uc-fs-10 uc-footer-label">"Email"</p>
-                    <a href="mailto:contact@unitedcarriers.com" class="uc-fs-16 uc-medium">"contact@unitedcarriers.com"</a>
+                    <a href=format!("mailto:{EMAIL}") class="uc-fs-16 uc-medium">{EMAIL}</a>
                     <p class="uc-mono uc-fs-10 uc-footer-label">"Hotline"</p>
-                    <a href="tel:1300000082" class="uc-fs-16 uc-medium">"1300 000 082"</a>
+                    <a href=format!("tel:{}", HOTLINE.replace(' ', "")) class="uc-fs-16 uc-medium">{HOTLINE}</a>
                     <p class="uc-mono uc-fs-10 uc-footer-label">"Office Hours"</p>
                     <p class="uc-fs-16 uc-medium">"Monday - Friday / 8:30AM - 5PM"</p>
                 </div>
@@ -260,8 +269,7 @@ pub fn Footer() -> impl IntoView {
 
                 <div class="uc-footer-bot">
                     <p class="uc-mono uc-fs-9">
-                        "© 2026 United Carriers APAC Pty Ltd. Crafted by "
-                        <a href="https://www.bear.plus/" target="_blank" rel="noreferrer" class="uc-hover-line">"Bearplus"</a>
+                        "© 2026 Quoc An. All rights reserved."
                     </p>
                     <ul class="uc-footer-legal">
                         {LEGAL
@@ -270,10 +278,10 @@ pub fn Footer() -> impl IntoView {
                             .collect_view()}
                         <li><span class="uc-mono uc-fs-9">"Cookie Settings"</span></li>
                     </ul>
-                    <p class="uc-mono uc-fs-9">"All prices in AUD, inclusive of GST. Powered by Stripe."</p>
+                    <p class="uc-mono uc-fs-9">"All prices in VND, inclusive of VAT."</p>
                 </div>
 
-                <div class="uc-footer-logo"><Img src=asset("img/logo-dot.png") alt="United Carriers" /></div>
+                <div class="uc-footer-logo"><Img src=asset("img/logo-dot.svg") alt="Quoc An" /></div>
             </div>
         </footer>
     }

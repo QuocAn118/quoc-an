@@ -72,6 +72,11 @@ pub fn media(query: &str) -> bool {
     win().match_media(query).ok().flatten().is_some_and(|m| m.matches())
 }
 
+/// Phone-sized viewport (same breakpoint as the CSS): animations drop frames here to save battery.
+pub fn phone() -> bool {
+    media("(max-width: 767px)")
+}
+
 pub fn reduced_motion() -> bool {
     media("(prefers-reduced-motion: reduce)")
 }
@@ -135,11 +140,23 @@ pub fn on_scroll_frame(f: impl FnMut() + 'static) {
     window_event_listener(ev::resize, move |_| start());
 }
 
-/// Calls `f(progress)` (see [`wrapper_progress`]) at most once per frame as the page scrolls.
+/// Calls `f(progress)` (see [`wrapper_progress`]) at most once per frame as the page scrolls,
+/// only while `el` is on (or within a screen of) the viewport. One extra call when it leaves settles the final (clamped) state.
 pub fn on_scroll_progress(el: HtmlElement, mut f: impl FnMut(f64) + 'static) {
-    on_scroll_frame(move || {
+    let on_screen = Rc::new(Cell::new(true));
+    let target = el.clone();
+    let update = Rc::new(RefCell::new(move || {
         let r = el.get_bounding_client_rect();
         f(wrapper_progress(r.top(), r.height(), viewport_h()));
+    }));
+    on_scroll_frame({
+        let (on_screen, update) = (on_screen.clone(), update.clone());
+        move || if on_screen.get() { (update.borrow_mut())() }
+    });
+    // a screen of margin so updates resume before the element is painted again
+    observe_intersection(&target, Some("100% 0px"), None, move |hit, _| {
+        on_screen.set(hit);
+        (update.borrow_mut())();
     });
 }
 
@@ -195,8 +212,9 @@ pub fn ctx2d(canvas: &HtmlCanvasElement) -> Option<CanvasRenderingContext2d> {
 
 // ---------- scroll-scrubbed image sequence ----------
 
-pub fn frame_urls(folder: &str, count: usize) -> Vec<String> {
-    (0..count).map(|i| format!("/sites/united-carriers/frames/{folder}/{i:03}.avif")).collect()
+/// Every `step`-th frame of a folder (step 2 on phones halves the download and decode work).
+pub fn frame_urls(folder: &str, count: usize, step: usize) -> Vec<String> {
+    (0..count).step_by(step).map(|i| format!("/sites/united-carriers/frames/{folder}/{i:03}.avif")).collect()
 }
 
 /// Load order: every 8th frame first (so scrubbing has coverage early), then the rest.
@@ -332,6 +350,8 @@ mod tests {
     #[test]
     fn frames() {
         assert_eq!(load_order(10), vec![0, 8, 1, 2, 3, 4, 5, 6, 7, 9]);
-        assert_eq!(frame_urls("truck", 2)[1], "/sites/united-carriers/frames/truck/001.avif");
+        assert_eq!(frame_urls("truck", 2, 1)[1], "/sites/united-carriers/frames/truck/001.avif");
+        let half = frame_urls("truck", 45, 2);
+        assert_eq!((half.len(), half[1].as_str()), (23, "/sites/united-carriers/frames/truck/002.avif"));
     }
 }

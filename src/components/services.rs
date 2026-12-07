@@ -4,7 +4,7 @@ use super::Img;
 use crate::{
     content::{FEATURES, SERVICES, asset, src},
     motion::{
-        FrameSequence, ease_in_out, frame_urls, on_scroll_progress, seg, set_var, viewport_h, viewport_w,
+        FrameSequence, ease_in_out, frame_urls, on_scroll_progress, phone, seg, set_var, viewport_h, viewport_w,
     },
 };
 
@@ -13,8 +13,15 @@ const CRANE_FRAMES: f64 = (80 + 97 + 49) as f64;
 const LIFT_END: f64 = 80.0 / CRANE_FRAMES;
 const ROTATE_END: f64 = 177.0 / CRANE_FRAMES;
 
+/// Phones get every 2nd frame: half the download, still smooth at phone scroll speeds.
+fn frame_step() -> usize {
+    if phone() { 2 } else { 1 }
+}
+
+// each part halves in step, so LIFT_END/ROTATE_END stay within a frame of the full set
 fn crane_urls() -> Vec<String> {
-    [frame_urls("crane-lift", 80), frame_urls("crane-rotate", 97), frame_urls("crane-put", 49)].concat()
+    let s = frame_step();
+    [frame_urls("crane-lift", 80, s), frame_urls("crane-rotate", 97, s), frame_urls("crane-put", 49, s)].concat()
 }
 
 #[component]
@@ -81,7 +88,7 @@ fn OurServices() -> impl IntoView {
         else {
             return;
         };
-        let seq = FrameSequence::new(canvas, frame_urls("truck", 45), false);
+        let seq = FrameSequence::new(canvas, frame_urls("truck", 45, frame_step()), false);
         on_scroll_progress(wrap.into(), move |p| {
             let slide = seg(p, 0.06, 0.7);
             let max = (tr.scroll_width() as f64 - viewport_w()).max(0.0);

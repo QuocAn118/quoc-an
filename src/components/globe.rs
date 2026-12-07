@@ -11,7 +11,7 @@ use wasm_bindgen_futures::JsFuture;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, Response};
 
 use crate::content::asset;
-use crate::motion::{ctx2d, fit_canvas, observe_intersection, observe_resize, raf_loop, reduced_motion, win};
+use crate::motion::{ctx2d, fit_canvas, observe_intersection, observe_resize, phone, raf_loop, reduced_motion, win};
 
 #[derive(Deserialize)]
 struct GlobeData {
@@ -164,6 +164,8 @@ pub fn Globe() -> impl IntoView {
         let scene: Rc<OnceCell<Scene>> = Rc::default();
         let visible = Rc::new(Cell::new(false));
         let reduce = reduced_motion();
+        // phones draw at ~30fps: the canvas redraw is the page's biggest per-frame cost
+        let min_dt = if phone() { 30.0 } else { 0.0 };
         let label_font = win()
             .document()
             .and_then(|d| d.document_element())
@@ -190,6 +192,9 @@ pub fn Globe() -> impl IntoView {
                     return false;
                 };
                 let dt = last.map_or(0.0, |l| (now - l).min(64.0));
+                if last.is_some() && dt < min_dt {
+                    return true;
+                }
                 last = Some(now);
                 if !reduce {
                     rot -= SPEED * (dt / 16.666);
