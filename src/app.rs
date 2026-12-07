@@ -9,9 +9,9 @@ use crate::components::{
 };
 
 const FONTS: [&str; 3] = [
-    "/sites/united-carriers/fonts/space-grotesk-700-latin.woff2",
-    "/sites/united-carriers/fonts/space-mono-700-latin.woff2",
-    "/sites/united-carriers/fonts/arimo-400-latin.woff2",
+    "/sites/quoc-an/fonts/space-grotesk-700-latin.woff2",
+    "/sites/quoc-an/fonts/space-mono-700-latin.woff2",
+    "/sites/quoc-an/fonts/arimo-400-latin.woff2",
 ];
 
 /// Page-wide smooth scrolling (the source runs Lenis with its defaults); skipped for reduced motion.
@@ -32,7 +32,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 />
                 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
                 {FONTS.map(|f| view! { <link rel="preload" href=f r#as="font" r#type="font/woff2" crossorigin="" /> })}
-                <link rel="stylesheet" href="/pkg/united-carriers.css" />
+                <link rel="stylesheet" href="/pkg/quoc-an.css" />
                 <script src="/vendor/lenis.min.js" defer></script>
                 <script type="module">{format!("addEventListener('DOMContentLoaded',()=>{{{LENIS_INIT}}})")}</script>
                 <AutoReload options=options.clone() />
@@ -48,7 +48,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
 #[component]
 pub fn App() -> impl IntoView {
     view! {
-        <div class="uc-page">
+        <div class="qa-page">
             <Header />
             <main>
                 <Hero />

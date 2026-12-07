@@ -1,7 +1,7 @@
 """Build the hero globe's dot/airport/flight data from the source bundle + world-atlas land-110m.
 
 Usage: python -I scripts/build-globe-data.py
-Writes public/sites/united-carriers/globe.json: {dots: [[lat,lng],...], airports: [...], flights: [...]}.
+Writes public/sites/quoc-an/globe.json: {dots: [[lat,lng],...], airports: [...], flights: [...]}.
 """
 import json
 import math
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs/research/united-carriers/source/my-flights.js"
-OUT = ROOT / "public/sites/united-carriers/globe.json"
+OUT = ROOT / "public/sites/quoc-an/globe.json"
 LAND_URL = "https://unpkg.com/world-atlas@2.0.2/land-110m.json"
 TILE_DEG = 1.2  # source: tileDeg 1.2 on desktop
 

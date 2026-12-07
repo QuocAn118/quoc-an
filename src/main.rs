@@ -5,7 +5,7 @@ async fn main() {
     use leptos::prelude::*;
     use leptos_axum::{LeptosRoutes, generate_route_list};
     use tower_http::{compression::CompressionLayer, set_header::SetResponseHeaderLayer};
-    use united_carriers::app::{App, shell};
+    use quoc_an::app::{App, shell};
 
     let conf = get_configuration(None).expect("LEPTOS_OUTPUT_NAME must be set at build time");
     let options = conf.leptos_options;

@@ -1,5 +1,5 @@
 [package]
-name = "united-carriers"
+name = "quoc-an"
 version = "0.1.0"
 edition = "2024"
 
@@ -41,7 +41,7 @@ panic = "abort"
 # it removes the target_features section wasm-bindgen reads)
 
 [package.metadata.leptos]
-output-name = "united-carriers"
+output-name = "quoc-an"
 site-root = "target/site"
 site-pkg-dir = "pkg"
 style-file = "style/main.css"

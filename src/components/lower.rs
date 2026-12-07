@@ -10,18 +10,18 @@ use crate::content::{
 pub fn Insights() -> impl IntoView {
     let active = RwSignal::new(0usize);
     view! {
-        <section class="uc-ins" data-theme="dark">
-            <div class="uc-container uc-ins-grid">
-                <h2 class="uc-heading uc-h2 uc-ins-title">
-                    <span class="uc-note">"What's moving"</span> <br /> "in your industry"
+        <section class="qa-ins" data-theme="dark">
+            <div class="qa-container qa-ins-grid">
+                <h2 class="qa-heading qa-h2 qa-ins-title">
+                    <span class="qa-note">"What's moving"</span> <br /> "in your industry"
                 </h2>
-                <div class="uc-ins-side">
-                    <p class="uc-fs-16">
+                <div class="qa-ins-side">
+                    <p class="qa-fs-16">
                         "Stay ahead of the shifts shaping trade across APAC — from regulatory changes to new shipping routes and supply chain trends."
                     </p>
-                    <a href=src("/insights") class="uc-btn uc-btn-ghost"><span class="uc-mono uc-fs-12">"View all"</span></a>
+                    <a href=src("/insights") class="qa-btn qa-btn-ghost"><span class="qa-mono qa-fs-12">"View all"</span></a>
                 </div>
-                <ul class="uc-ins-list">
+                <ul class="qa-ins-list">
                     {INSIGHTS
                         .iter()
                         .enumerate()
@@ -30,27 +30,27 @@ pub fn Insights() -> impl IntoView {
                                 <li>
                                     <a
                                         href=src(n.href)
-                                        class="uc-ins-row"
+                                        class="qa-ins-row"
                                         data-active=move || (i == active.get()).to_string()
                                         on:pointerenter=move |_| active.set(i)
                                         on:focus=move |_| active.set(i)
                                     >
-                                        <span class="uc-mono uc-fs-10 uc-ins-date">{n.date}</span>
-                                        <span class="uc-fs-16 uc-medium uc-ins-name">{n.title}</span>
-                                        <span class="uc-mono uc-fs-10 uc-ins-region">{n.region}</span>
+                                        <span class="qa-mono qa-fs-10 qa-ins-date">{n.date}</span>
+                                        <span class="qa-fs-16 qa-medium qa-ins-name">{n.title}</span>
+                                        <span class="qa-mono qa-fs-10 qa-ins-region">{n.region}</span>
                                     </a>
                                 </li>
                             }
                         })
                         .collect_view()}
                 </ul>
-                <div class="uc-ins-thumbs" aria-hidden="true">
+                <div class="qa-ins-thumbs" aria-hidden="true">
                     {INSIGHTS
                         .iter()
                         .enumerate()
                         .map(|(i, n)| {
                             view! {
-                                <div class="uc-ins-thumb" data-active=move || (i == active.get()).to_string()>
+                                <div class="qa-ins-thumb" data-active=move || (i == active.get()).to_string()>
                                     <Img src=asset(&format!("img/{}", n.img)) />
                                 </div>
                             }
@@ -65,13 +65,13 @@ pub fn Insights() -> impl IntoView {
 #[component]
 pub fn Cta() -> impl IntoView {
     view! {
-        <a href=src("/contact") class="uc-cta" data-theme="dark">
-            <span class="uc-cta-rings" aria-hidden="true">
+        <a href=src("/contact") class="qa-cta" data-theme="dark">
+            <span class="qa-cta-rings" aria-hidden="true">
                 {(0..9).map(|i| view! { <i style=format!("--i:{i}")></i> }).collect_view()}
             </span>
-            <span class="uc-cta-inner">
-                <span class="uc-heading uc-h2">"Ready to move smarter?"</span>
-                <span class="uc-fs-16 uc-cta-desc">
+            <span class="qa-cta-inner">
+                <span class="qa-heading qa-h2">"Ready to move smarter?"</span>
+                <span class="qa-fs-16 qa-cta-desc">
                     "We are here to help you grow without hassle. No call centres. No runaround. Just experienced people ready to help."
                 </span>
             </span>
@@ -92,20 +92,20 @@ pub fn Footer() -> impl IntoView {
     });
 
     view! {
-        <footer class="uc-footer" data-theme="light" id="contact">
-            <div class="uc-container uc-footer-grid">
-                <p class="uc-fs-14 uc-medium uc-soft uc-footer-tagline">"One operator." <br /> "Every leg of the journey."</p>
-                <i class="uc-footer-line uc-footer-line-a"></i>
-                <i class="uc-footer-line uc-footer-line-b"></i>
+        <footer class="qa-footer" data-theme="light" id="contact">
+            <div class="qa-container qa-footer-grid">
+                <p class="qa-fs-14 qa-medium qa-soft qa-footer-tagline">"One operator." <br /> "Every leg of the journey."</p>
+                <i class="qa-footer-line qa-footer-line-a"></i>
+                <i class="qa-footer-line qa-footer-line-b"></i>
 
-                <div class="uc-footer-socials">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Socials"</p>
-                    <div class="uc-footer-social-list">
+                <div class="qa-footer-socials">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Socials"</p>
+                    <div class="qa-footer-social-list">
                         {SOCIALS
                             .iter()
                             .map(|&(label, icon, href)| {
                                 view! {
-                                    <a href=href target="_blank" rel="noreferrer" aria-label=label class="uc-footer-social">
+                                    <a href=href target="_blank" rel="noreferrer" aria-label=label class="qa-footer-social">
                                         <img
                                             src=asset(&format!("icons/{icon}"))
                                             alt=""
@@ -122,8 +122,8 @@ pub fn Footer() -> impl IntoView {
                     </div>
                 </div>
 
-                <div class="uc-footer-company">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Company"</p>
+                <div class="qa-footer-company">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Company"</p>
                     <ul>
                         {FOOTER_COMPANY
                             .iter()
@@ -133,7 +133,7 @@ pub fn Footer() -> impl IntoView {
                                     <li>
                                         <a
                                             href={if home { "/".to_string() } else { src(l.href) }}
-                                            class="uc-fs-16 uc-medium"
+                                            class="qa-fs-16 qa-medium"
                                             aria-current=home.then_some("page")
                                         >
                                             {l.label}
@@ -145,12 +145,12 @@ pub fn Footer() -> impl IntoView {
                     </ul>
                 </div>
 
-                <div class="uc-footer-pay">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Secure Payments"</p>
-                    <p class="uc-fs-14 uc-medium uc-soft">
+                <div class="qa-footer-pay">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Secure Payments"</p>
+                    <p class="qa-fs-14 qa-medium qa-soft">
                         "Payments secured via PCI-DSS compliant gateway." <br /> "Card details are not stored."
                     </p>
-                    <div class="uc-footer-pay-list">
+                    <div class="qa-footer-pay-list">
                         {PAYMENTS
                             .iter()
                             .map(|&p| {
@@ -170,8 +170,8 @@ pub fn Footer() -> impl IntoView {
                     </div>
                 </div>
 
-                <div class="uc-footer-info">
-                    <div class="uc-footer-switch" role="tablist" aria-label="Footer lists">
+                <div class="qa-footer-info">
+                    <div class="qa-footer-switch" role="tablist" aria-label="Footer lists">
                         {["industries", "services"]
                             .into_iter()
                             .map(|t| {
@@ -180,7 +180,7 @@ pub fn Footer() -> impl IntoView {
                                         type="button"
                                         role="tab"
                                         aria-selected=move || (tab.get() == t).to_string()
-                                        class="uc-mono uc-fs-10"
+                                        class="qa-mono qa-fs-10"
                                         on:click=move |_| tab.set(t)
                                     >
                                         {t}
@@ -189,7 +189,7 @@ pub fn Footer() -> impl IntoView {
                             })
                             .collect_view()}
                     </div>
-                    <div class="uc-footer-marquee" node_ref=marquee>
+                    <div class="qa-footer-marquee" node_ref=marquee>
                         // Recreated on tab change (React `key={tab}`), which restarts the CSS marquee animation.
                         {move || {
                             let (items, href) = if tab.get() == "industries" {
@@ -198,7 +198,7 @@ pub fn Footer() -> impl IntoView {
                                 (FOOTER_SERVICES, "/services")
                             };
                             view! {
-                                <div class="uc-marquee">
+                                <div class="qa-marquee">
                                     {[0, 1]
                                         .into_iter()
                                         .map(|copy| {
@@ -210,7 +210,7 @@ pub fn Footer() -> impl IntoView {
                                                             view! {
                                                                 <a
                                                                     href=src(href)
-                                                                    class="uc-fs-32 uc-medium"
+                                                                    class="qa-fs-32 qa-medium"
                                                                     tabindex={if copy == 1 { "-1" } else { "0" }}
                                                                 >
                                                                     {it}
@@ -229,23 +229,23 @@ pub fn Footer() -> impl IntoView {
                     </div>
                 </div>
 
-                <div class="uc-footer-thumb"><Img src=asset("img/footer-thumb.jpg") /></div>
+                <div class="qa-footer-thumb"><Img src=asset("img/footer-thumb.jpg") /></div>
 
-                <div class="uc-footer-address">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Head Office"</p>
-                    <p class="uc-fs-16 uc-medium">"District 1," <br /> "Ho Chi Minh City, Vietnam."</p>
-                    <a href=OFFICES[0].href target="_blank" rel="noreferrer" class="uc-fs-14 uc-medium uc-footer-direction">
+                <div class="qa-footer-address">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Head Office"</p>
+                    <p class="qa-fs-16 qa-medium">"District 1," <br /> "Ho Chi Minh City, Vietnam."</p>
+                    <a href=OFFICES[0].href target="_blank" rel="noreferrer" class="qa-fs-14 qa-medium qa-footer-direction">
                         "↪ " <u>"Direction on Google"</u>
                     </a>
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Operating across"</p>
-                    <p class="uc-fs-16 uc-medium uc-footer-offices">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Operating across"</p>
+                    <p class="qa-fs-16 qa-medium qa-footer-offices">
                         {OFFICES
                             .iter()
                             .enumerate()
                             .map(|(i, o)| {
                                 view! {
                                     <span>
-                                        {(i > 0).then(|| view! { <span class="uc-footer-slash">" / "</span> })}
+                                        {(i > 0).then(|| view! { <span class="qa-footer-slash">" / "</span> })}
                                         <a href=o.href target="_blank" rel="noreferrer">{o.label}</a>
                                     </span>
                                 }
@@ -254,34 +254,34 @@ pub fn Footer() -> impl IntoView {
                     </p>
                 </div>
 
-                <div class="uc-footer-contact">
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Email"</p>
-                    <a href=format!("mailto:{EMAIL}") class="uc-fs-16 uc-medium">{EMAIL}</a>
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Hotline"</p>
-                    <a href=format!("tel:{}", HOTLINE.replace(' ', "")) class="uc-fs-16 uc-medium">{HOTLINE}</a>
-                    <p class="uc-mono uc-fs-10 uc-footer-label">"Office Hours"</p>
-                    <p class="uc-fs-16 uc-medium">"Monday - Friday / 8:30AM - 5PM"</p>
+                <div class="qa-footer-contact">
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Email"</p>
+                    <a href=format!("mailto:{EMAIL}") class="qa-fs-16 qa-medium">{EMAIL}</a>
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Hotline"</p>
+                    <a href=format!("tel:{}", HOTLINE.replace(' ', "")) class="qa-fs-16 qa-medium">{HOTLINE}</a>
+                    <p class="qa-mono qa-fs-10 qa-footer-label">"Office Hours"</p>
+                    <p class="qa-fs-16 qa-medium">"Monday - Friday / 8:30AM - 5PM"</p>
                 </div>
 
-                <div class="uc-footer-map">
+                <div class="qa-footer-map">
                     <Img src=asset("img/map.png") alt="Map of offices across Australia, New Zealand, Hong Kong and China" />
                 </div>
 
-                <div class="uc-footer-bot">
-                    <p class="uc-mono uc-fs-9">
+                <div class="qa-footer-bot">
+                    <p class="qa-mono qa-fs-9">
                         "© 2026 Quoc An. All rights reserved."
                     </p>
-                    <ul class="uc-footer-legal">
+                    <ul class="qa-footer-legal">
                         {LEGAL
                             .iter()
-                            .map(|l| view! { <li><a href=src(l.href) class="uc-mono uc-fs-9">{l.label}</a></li> })
+                            .map(|l| view! { <li><a href=src(l.href) class="qa-mono qa-fs-9">{l.label}</a></li> })
                             .collect_view()}
-                        <li><span class="uc-mono uc-fs-9">"Cookie Settings"</span></li>
+                        <li><span class="qa-mono qa-fs-9">"Cookie Settings"</span></li>
                     </ul>
-                    <p class="uc-mono uc-fs-9">"All prices in VND, inclusive of VAT."</p>
+                    <p class="qa-mono qa-fs-9">"All prices in VND, inclusive of VAT."</p>
                 </div>
 
-                <div class="uc-footer-logo"><Img src=asset("img/logo-dot.svg") alt="Quoc An" /></div>
+                <div class="qa-footer-logo"><Img src=asset("img/logo-dot.svg") alt="Quoc An" /></div>
             </div>
         </footer>
     }

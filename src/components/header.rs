@@ -50,24 +50,24 @@ pub fn Header() -> impl IntoView {
 
     view! {
         <header
-            class="uc-header"
+            class="qa-header"
             data-scrolled=move || scrolled.get().to_string()
             data-dark=move || dark.get().to_string()
             data-hidden=move || hidden.get().to_string()
         >
-            <div class="uc-container uc-header-inner">
-                <a href="/" class="uc-header-logo" aria-label="Quoc An home">
+            <div class="qa-container qa-header-inner">
+                <a href="/" class="qa-header-logo" aria-label="Quoc An home">
                     <Img src=asset("img/logo.svg") priority=true />
                 </a>
 
-                <nav class="uc-header-menu" aria-label="Main">
-                    <ul class="uc-header-list">
+                <nav class="qa-header-menu" aria-label="Main">
+                    <ul class="qa-header-list">
                         {NAV
                             .iter()
                             .map(|l| {
                                 view! {
                                     <li>
-                                        <a href=src(l.href) class="uc-mono uc-fs-12 uc-header-link">
+                                        <a href=src(l.href) class="qa-mono qa-fs-12 qa-header-link">
                                             {l.label}
                                         </a>
                                     </li>
@@ -77,8 +77,8 @@ pub fn Header() -> impl IntoView {
                     </ul>
                 </nav>
 
-                <a href=src("/contact") class="uc-btn uc-btn-solid uc-header-btn">
-                    <span class="uc-mono uc-fs-12">"Work with us"</span>
+                <a href=src("/contact") class="qa-btn qa-btn-solid qa-header-btn">
+                    <span class="qa-mono qa-fs-12">"Work with us"</span>
                 </a>
             </div>
         </header>

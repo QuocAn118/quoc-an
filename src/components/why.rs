@@ -33,14 +33,14 @@ pub fn Why() -> impl IntoView {
     });
 
     view! {
-        <section node_ref=wrap class="uc-why" data-theme="dark">
-            <div class="uc-why-pin">
-                <div node_ref=stick class="uc-why-stick">
-                    <div class="uc-why-ocean">
+        <section node_ref=wrap class="qa-why" data-theme="dark">
+            <div class="qa-why-pin">
+                <div node_ref=stick class="qa-why-stick">
+                    <div class="qa-why-ocean">
                         <Img src=asset("img/ocean-1-.jpg") />
                         <video
                             node_ref=video
-                            class="uc-why-waves"
+                            class="qa-why-waves"
                             muted
                             loop
                             playsinline
@@ -51,34 +51,34 @@ pub fn Why() -> impl IntoView {
                             <source src=asset("video/sea-wave-2-1-_mp4.mp4") type="video/mp4" />
                         </video>
                     </div>
-                    <div class="uc-why-ship">
+                    <div class="qa-why-ship">
                         <Img src=asset("img/home-ship.avif") alt="Container ship seen from above" />
                     </div>
-                    <div class="uc-why-decor uc-why-decor-1"><Img src=asset("img/cloud-left.avif") /></div>
-                    <div class="uc-why-decor uc-why-decor-2"><Img src=asset("img/cloud-right.avif") /></div>
-                    <div class="uc-why-clouds" aria-hidden="true">
-                        <div class="uc-why-cloud uc-why-cloud-1"><Img src=asset("img/cloud-bottom.avif") /></div>
-                        <div class="uc-why-cloud uc-why-cloud-2"><Img src=asset("img/cloud-template.avif") /></div>
-                        <div class="uc-why-cloud uc-why-cloud-3"><Img src=asset("img/cloud-bottom.avif") /></div>
-                        <div class="uc-why-cloud uc-why-cloud-4"><Img src=asset("img/cloud-template.avif") /></div>
-                        <div class="uc-why-white"></div>
+                    <div class="qa-why-decor qa-why-decor-1"><Img src=asset("img/cloud-left.avif") /></div>
+                    <div class="qa-why-decor qa-why-decor-2"><Img src=asset("img/cloud-right.avif") /></div>
+                    <div class="qa-why-clouds" aria-hidden="true">
+                        <div class="qa-why-cloud qa-why-cloud-1"><Img src=asset("img/cloud-bottom.avif") /></div>
+                        <div class="qa-why-cloud qa-why-cloud-2"><Img src=asset("img/cloud-template.avif") /></div>
+                        <div class="qa-why-cloud qa-why-cloud-3"><Img src=asset("img/cloud-bottom.avif") /></div>
+                        <div class="qa-why-cloud qa-why-cloud-4"><Img src=asset("img/cloud-template.avif") /></div>
+                        <div class="qa-why-white"></div>
                     </div>
                 </div>
             </div>
-            <div class="uc-container uc-why-main">
-                <div class="uc-why-head">
-                    <p class="uc-mono uc-fs-12">"Why us"</p>
-                    <h2 class="uc-heading uc-h2">"Logistics that works as hard as you do."</h2>
+            <div class="qa-container qa-why-main">
+                <div class="qa-why-head">
+                    <p class="qa-mono qa-fs-12">"Why us"</p>
+                    <h2 class="qa-heading qa-h2">"Logistics that works as hard as you do."</h2>
                 </div>
-                <ul class="uc-why-list">
+                <ul class="qa-why-list">
                     {WHY
                         .iter()
                         .map(|w| {
                             view! {
-                                <li class="uc-why-item">
-                                    <div class="uc-why-item-ic"><Img src=asset(&format!("img/{}", w.icon)) /></div>
-                                    <h3 class="uc-heading uc-h6">{w.title}</h3>
-                                    <p class="uc-fs-16">{w.desc}</p>
+                                <li class="qa-why-item">
+                                    <div class="qa-why-item-ic"><Img src=asset(&format!("img/{}", w.icon)) /></div>
+                                    <h3 class="qa-heading qa-h6">{w.title}</h3>
+                                    <p class="qa-fs-16">{w.desc}</p>
                                 </li>
                             }
                         })
@@ -101,32 +101,32 @@ pub fn Testimonials() -> impl IntoView {
     });
 
     view! {
-        <section class="uc-testi" data-theme="light">
-            <div node_ref=pin class="uc-testi-pin" aria-hidden="true">
-                <div node_ref=plane class="uc-testi-plane">
-                    <div class="uc-testi-plane-shadow"><Img src=asset("img/plain-blur.avif") /></div>
-                    <div class="uc-testi-plane-img"><Img src=asset("img/plain.avif") /></div>
+        <section class="qa-testi" data-theme="light">
+            <div node_ref=pin class="qa-testi-pin" aria-hidden="true">
+                <div node_ref=plane class="qa-testi-plane">
+                    <div class="qa-testi-plane-shadow"><Img src=asset("img/plain-blur.avif") /></div>
+                    <div class="qa-testi-plane-img"><Img src=asset("img/plain.avif") /></div>
                 </div>
             </div>
-            <div class="uc-container uc-testi-grid">
-                <h2 class="uc-heading uc-h2 uc-testi-title">
-                    "Trusted by businesses" <br /> <span class="uc-note">"across APAC"</span>
+            <div class="qa-container qa-testi-grid">
+                <h2 class="qa-heading qa-h2 qa-testi-title">
+                    "Trusted by businesses" <br /> <span class="qa-note">"across APAC"</span>
                 </h2>
-                <p class="uc-fs-16 uc-testi-desc">
+                <p class="qa-fs-16 qa-testi-desc">
                     "From first-time importers to high-volume shippers, our customers keep coming back because we treat their freight like our own."
                 </p>
-                <ul class="uc-testi-list">
+                <ul class="qa-testi-list">
                     {TESTIMONIALS
                         .iter()
                         .map(|t| {
                             view! {
-                                <li class="uc-testi-item">
-                                    <div class="uc-testi-person">
-                                        <div class="uc-testi-avatar uc-heading" aria-hidden="true">{t.initials()}</div>
-                                        <p class="uc-heading uc-fs-16">{t.name}</p>
-                                        <p class="uc-fs-14 uc-testi-role">{t.role} <br /> "at " {t.company}</p>
+                                <li class="qa-testi-item">
+                                    <div class="qa-testi-person">
+                                        <div class="qa-testi-avatar qa-heading" aria-hidden="true">{t.initials()}</div>
+                                        <p class="qa-heading qa-fs-16">{t.name}</p>
+                                        <p class="qa-fs-14 qa-testi-role">{t.role} <br /> "at " {t.company}</p>
                                     </div>
-                                    <blockquote class="uc-fs-28 uc-testi-quote">
+                                    <blockquote class="qa-fs-28 qa-testi-quote">
                                         {t.quote.iter().map(|line| view! { <p>{*line}</p> }).collect_view()}
                                     </blockquote>
                                 </li>

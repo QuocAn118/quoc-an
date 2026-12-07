@@ -13,34 +13,34 @@ pub fn Hero() -> impl IntoView {
     r.on_load(|el| on_scroll_progress(el.clone(), move |p| set_var(&el, "--p", seg(p, 0.0, 1.0))));
 
     view! {
-        <section class="uc-hero" data-theme="dark" node_ref=r>
-            <div class="uc-hero-stick">
-                <div class="uc-hero-star">
+        <section class="qa-hero" data-theme="dark" node_ref=r>
+            <div class="qa-hero-stick">
+                <div class="qa-hero-star">
                     <Img src=asset("img/star.avif") alt="" priority=true/>
                 </div>
-                <div class="uc-hero-globe">
-                    <div class="uc-hero-globe-blur">
+                <div class="qa-hero-globe">
+                    <div class="qa-hero-globe-blur">
                         <Img src=asset("img/start-blur.avif") alt="" priority=true/>
                     </div>
-                    <div class="uc-hero-glow uc-hero-glow-soft"></div>
-                    <div class="uc-hero-glow"></div>
-                    <div class="uc-hero-sphere"></div>
+                    <div class="qa-hero-glow qa-hero-glow-soft"></div>
+                    <div class="qa-hero-glow"></div>
+                    <div class="qa-hero-sphere"></div>
                     <Globe/>
                 </div>
-                <div class="uc-container uc-hero-grid">
-                    <div class="uc-hero-text">
-                        <p class="uc-heading uc-fs-20 uc-reveal" style="--d:0.2s">"One operator"</p>
-                        <h1 class="uc-heading uc-h1">
-                            <span class="uc-line"><span class="uc-reveal" style="--d:0.3s">"Every"</span></span>
-                            <span class="uc-line"><span class="uc-reveal" style="--d:0.38s">"leg of the"</span></span>
-                            <span class="uc-line"><span class="uc-reveal" style="--d:0.46s">"journey"</span></span>
+                <div class="qa-container qa-hero-grid">
+                    <div class="qa-hero-text">
+                        <p class="qa-heading qa-fs-20 qa-reveal" style="--d:0.2s">"One operator"</p>
+                        <h1 class="qa-heading qa-h1">
+                            <span class="qa-line"><span class="qa-reveal" style="--d:0.3s">"Every"</span></span>
+                            <span class="qa-line"><span class="qa-reveal" style="--d:0.38s">"leg of the"</span></span>
+                            <span class="qa-line"><span class="qa-reveal" style="--d:0.46s">"journey"</span></span>
                         </h1>
-                        <p class="uc-fs-16 uc-hero-desc uc-reveal" style="--d:0.6s">
+                        <p class="qa-fs-16 qa-hero-desc qa-reveal" style="--d:0.6s">
                             "Freight forwarding, land transport, and customs brokerage, unified across Vietnam and APAC under one accountable team."
                         </p>
-                        <div class="uc-hero-links uc-reveal" style="--d:0.7s">
-                            <a href=src("/contact") class="uc-btn uc-btn-light"><span class="uc-mono uc-fs-12">"Talk with us"</span></a>
-                            <a href=src("/services") class="uc-btn uc-btn-ghost"><span class="uc-mono uc-fs-12">"Our services"</span></a>
+                        <div class="qa-hero-links qa-reveal" style="--d:0.7s">
+                            <a href=src("/contact") class="qa-btn qa-btn-light"><span class="qa-mono qa-fs-12">"Talk with us"</span></a>
+                            <a href=src("/services") class="qa-btn qa-btn-ghost"><span class="qa-mono qa-fs-12">"Our services"</span></a>
                         </div>
                     </div>
                 </div>
@@ -94,12 +94,12 @@ fn Stat(value: f64, decimals: usize, thousands: bool, suffix: &'static str, labe
     });
 
     view! {
-        <div class="uc-stat">
-            <p class="uc-heading uc-h0">
+        <div class="qa-stat">
+            <p class="qa-heading qa-h0">
                 <span node_ref=num>{fmt_stat(value, decimals, thousands)}</span>
                 {suffix}
             </p>
-            <p class="uc-fs-24 uc-soft">{label}</p>
+            <p class="qa-fs-24 qa-soft">{label}</p>
         </div>
     }
 }
@@ -107,31 +107,31 @@ fn Stat(value: f64, decimals: usize, thousands: bool, suffix: &'static str, labe
 #[component]
 pub fn Intro() -> impl IntoView {
     view! {
-        <section class="uc-intro" data-theme="light">
-            <div class="uc-intro-overlap" aria-hidden="true">
+        <section class="qa-intro" data-theme="light">
+            <div class="qa-intro-overlap" aria-hidden="true">
                 <Img src=asset("img/hero-blur.png") alt=""/>
             </div>
-            <div class="uc-container uc-intro-grid">
-                <div class="uc-intro-stick-wrap">
-                    <div class="uc-intro-stick">
-                        <div class="uc-intro-thumb">
+            <div class="qa-container qa-intro-grid">
+                <div class="qa-intro-stick-wrap">
+                    <div class="qa-intro-stick">
+                        <div class="qa-intro-thumb">
                             <Img src=asset("img/intro-thumb.jpg") alt=""/>
                         </div>
-                        <h2 class="uc-heading uc-h2">
-                            <span class="uc-note">"We move"<br/>"freight."</span>
+                        <h2 class="qa-heading qa-h2">
+                            <span class="qa-note">"We move"<br/>"freight."</span>
                             <br/>
                             "We own"<br/>"the outcome."
                         </h2>
                     </div>
                 </div>
-                <div class="uc-intro-text">
-                    <div class="uc-fs-28 uc-intro-desc">
+                <div class="qa-intro-text">
+                    <div class="qa-fs-28 qa-intro-desc">
                         <p>"With every service under one roof and one accountable team, your supply chain moves the way your business demands: predictably, transparently, and without excuses."</p>
                         <p>"That means no finger-pointing between vendors. No delays lost in handoffs. Just one team, accountable from origin to destination."</p>
                     </div>
-                    <a href=src("/about") class="uc-btn uc-btn-outline"><span class="uc-mono uc-fs-12">"Learn more about us"</span></a>
-                    <p class="uc-fs-16 uc-intro-label">"From countless journeys, clarity emerges"</p>
-                    <div class="uc-intro-stats">
+                    <a href=src("/about") class="qa-btn qa-btn-outline"><span class="qa-mono qa-fs-12">"Learn more about us"</span></a>
+                    <p class="qa-fs-16 qa-intro-label">"From countless journeys, clarity emerges"</p>
+                    <div class="qa-intro-stats">
                         {STATS
                             .iter()
                             .map(|s| view! {

@@ -1448,6 +1448,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "quoc-an"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "console_error_panic_hook",
+ "js-sys",
+ "leptos",
+ "leptos_axum",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower-http",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "quote"
 version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2259,24 +2277,6 @@ name = "unicode-xid"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
-
-[[package]]
-name = "united-carriers"
-version = "0.1.0"
-dependencies = [
- "axum",
- "console_error_panic_hook",
- "js-sys",
- "leptos",
- "leptos_axum",
- "serde",
- "serde_json",
- "tokio",
- "tower-http",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
 
 [[package]]
 name = "url"

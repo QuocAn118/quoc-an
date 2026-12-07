@@ -170,7 +170,7 @@ pub fn Globe() -> impl IntoView {
             .document()
             .and_then(|d| d.document_element())
             .and_then(|el| win().get_computed_style(&el).ok().flatten())
-            .and_then(|cs| cs.get_property_value("--uc-font-mono").ok())
+            .and_then(|cs| cs.get_property_value("--qa-font-mono").ok())
             .map(|f| f.trim().to_string())
             .filter(|f| !f.is_empty())
             .unwrap_or_else(|| "monospace".into());
@@ -222,5 +222,5 @@ pub fn Globe() -> impl IntoView {
         });
     });
 
-    view! { <canvas class="uc-globe-canvas" aria-hidden="true" node_ref=r></canvas> }
+    view! { <canvas class="qa-globe-canvas" aria-hidden="true" node_ref=r></canvas> }
 }

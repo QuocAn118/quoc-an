@@ -1,7 +1,7 @@
 //! Page copy and links, kept in one place.
 
-pub const A: &str = "/sites/united-carriers";
-/// Asset URL under `public/sites/united-carriers`.
+pub const A: &str = "/sites/quoc-an";
+/// Asset URL under `public/sites/quoc-an`.
 pub fn asset(path: &str) -> String {
     format!("{A}/{path}")
 }

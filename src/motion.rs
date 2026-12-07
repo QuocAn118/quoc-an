@@ -214,7 +214,7 @@ pub fn ctx2d(canvas: &HtmlCanvasElement) -> Option<CanvasRenderingContext2d> {
 
 /// Every `step`-th frame of a folder (step 2 on phones halves the download and decode work).
 pub fn frame_urls(folder: &str, count: usize, step: usize) -> Vec<String> {
-    (0..count).step_by(step).map(|i| format!("/sites/united-carriers/frames/{folder}/{i:03}.avif")).collect()
+    (0..count).step_by(step).map(|i| format!("/sites/quoc-an/frames/{folder}/{i:03}.avif")).collect()
 }
 
 /// Load order: every 8th frame first (so scrubbing has coverage early), then the rest.
@@ -350,8 +350,8 @@ mod tests {
     #[test]
     fn frames() {
         assert_eq!(load_order(10), vec![0, 8, 1, 2, 3, 4, 5, 6, 7, 9]);
-        assert_eq!(frame_urls("truck", 2, 1)[1], "/sites/united-carriers/frames/truck/001.avif");
+        assert_eq!(frame_urls("truck", 2, 1)[1], "/sites/quoc-an/frames/truck/001.avif");
         let half = frame_urls("truck", 45, 2);
-        assert_eq!((half.len(), half[1].as_str()), (23, "/sites/united-carriers/frames/truck/002.avif"));
+        assert_eq!((half.len(), half[1].as_str()), (23, "/sites/quoc-an/frames/truck/002.avif"));
     }
 }

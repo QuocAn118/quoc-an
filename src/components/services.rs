@@ -45,16 +45,16 @@ fn CraneScene() -> impl IntoView {
     });
 
     view! {
-        <div node_ref=wrap class="uc-crane-wrap">
-            <div node_ref=scene class="uc-crane-stick">
-                <div class="uc-scene">
-                    <div class="uc-crane-stack">
-                        <div class="uc-crane-cont"><Img src=asset("img/container-blue.avif")/></div>
-                        <div class="uc-crane-cont"><Img src=asset("img/container-orange.avif")/></div>
+        <div node_ref=wrap class="qa-crane-wrap">
+            <div node_ref=scene class="qa-crane-stick">
+                <div class="qa-scene">
+                    <div class="qa-crane-stack">
+                        <div class="qa-crane-cont"><Img src=asset("img/container-blue.avif")/></div>
+                        <div class="qa-crane-cont"><Img src=asset("img/container-orange.avif")/></div>
                     </div>
-                    <canvas node_ref=canvas class="uc-crane-canvas" aria-label="Reach stacker lifting a container" role="img"></canvas>
+                    <canvas node_ref=canvas class="qa-crane-canvas" aria-label="Reach stacker lifting a container" role="img"></canvas>
                 </div>
-                <div class="uc-crane-trailer">
+                <div class="qa-crane-trailer">
                     <Img src=asset("img/only-car.avif")/>
                     // wheels ship as separate images; x = wheel centre as a fraction of the truck width
                     {[0.187, 0.262, 0.34, 0.675, 0.912]
@@ -63,14 +63,14 @@ fn CraneScene() -> impl IntoView {
                         .map(|(i, x)| {
                             let img = if i == 4 { "banh-truoc" } else { "banh-sau" };
                             view! {
-                                <span class="uc-wheel" style=format!("--x:{x}")>
+                                <span class="qa-wheel" style=format!("--x:{x}")>
                                     <Img src=asset(&format!("img/{img}.avif"))/>
                                 </span>
                             }
                         })
                         .collect_view()}
                 </div>
-                <div class="uc-land"></div>
+                <div class="qa-land"></div>
             </div>
         </div>
     }
@@ -103,43 +103,43 @@ fn OurServices() -> impl IntoView {
     });
 
     view! {
-        <div node_ref=wrap class="uc-os-wrap">
-            <div node_ref=stick class="uc-os-stick" data-theme="light">
-                <div class="uc-os-top">
-                    <p class="uc-heading uc-os-label" aria-hidden="true">"Our services"</p>
-                    <canvas node_ref=canvas class="uc-os-truck" aria-label="Container truck" role="img"></canvas>
+        <div node_ref=wrap class="qa-os-wrap">
+            <div node_ref=stick class="qa-os-stick" data-theme="light">
+                <div class="qa-os-top">
+                    <p class="qa-heading qa-os-label" aria-hidden="true">"Our services"</p>
+                    <canvas node_ref=canvas class="qa-os-truck" aria-label="Container truck" role="img"></canvas>
                 </div>
-                <div class="uc-os-band" data-theme="dark">
-                    <div class="uc-os-road uc-os-road-top"></div>
-                    <div class="uc-os-road uc-os-road-bot"></div>
-                    <div node_ref=track class="uc-os-track">
-                        <div class="uc-os-intro">
-                            <h2 class="uc-heading uc-h2">
+                <div class="qa-os-band" data-theme="dark">
+                    <div class="qa-os-road qa-os-road-top"></div>
+                    <div class="qa-os-road qa-os-road-bot"></div>
+                    <div node_ref=track class="qa-os-track">
+                        <div class="qa-os-intro">
+                            <h2 class="qa-heading qa-h2">
                                 "Everything your freight needs."
                                 <br/>
-                                <span class="uc-note">"Under one group."</span>
+                                <span class="qa-note">"Under one group."</span>
                             </h2>
-                            <div class="uc-fs-18 uc-os-sub">
+                            <div class="qa-fs-18 qa-os-sub">
                                 <p>"From air to sea, from customs clearance to final delivery, we bring decades of expertise across every freight discipline."</p>
                                 <p>"Our integrated service network means one partner, one point of contact, and total visibility from origin to destination."</p>
                             </div>
                         </div>
-                        <ul class="uc-os-list">
+                        <ul class="qa-os-list">
                             {SERVICES
                                 .iter()
                                 .map(|s| {
                                     view! {
-                                        <li class="uc-os-item">
-                                            <div class="uc-os-item-ic"><Img src=asset(&format!("img/{}", s.icon))/></div>
-                                            <h3 class="uc-heading uc-h6">{s.title}</h3>
-                                            <p class="uc-fs-16 uc-os-item-desc">{s.desc}</p>
+                                        <li class="qa-os-item">
+                                            <div class="qa-os-item-ic"><Img src=asset(&format!("img/{}", s.icon))/></div>
+                                            <h3 class="qa-heading qa-h6">{s.title}</h3>
+                                            <p class="qa-fs-16 qa-os-item-desc">{s.desc}</p>
                                         </li>
                                     }
                                 })
                                 .collect_view()}
                         </ul>
                     </div>
-                    <a href=src("/services") class="uc-btn uc-btn-ghost uc-os-btn"><span class="uc-mono uc-fs-12">"Our services"</span></a>
+                    <a href=src("/services") class="qa-btn qa-btn-ghost qa-os-btn"><span class="qa-mono qa-fs-12">"Our services"</span></a>
                 </div>
             </div>
         </div>
@@ -164,41 +164,41 @@ fn Road() -> impl IntoView {
     });
 
     view! {
-        <div node_ref=wrap class="uc-road-wrap">
-            <div class="uc-road-pin">
-                <div node_ref=stick class="uc-road-stick" data-theme="light">
-                    <div class="uc-road-band">
-                        <div class="uc-road-dash uc-road-dash-h"></div>
-                        <div class="uc-road-dash uc-road-dash-v"></div>
+        <div node_ref=wrap class="qa-road-wrap">
+            <div class="qa-road-pin">
+                <div node_ref=stick class="qa-road-stick" data-theme="light">
+                    <div class="qa-road-band">
+                        <div class="qa-road-dash qa-road-dash-h"></div>
+                        <div class="qa-road-dash qa-road-dash-v"></div>
                     </div>
-                    <div class="uc-road-truck">
+                    <div class="qa-road-truck">
                         <Img src=asset("img/truck-top_view.avif")/>
                         <Img src=asset("img/container-top_view.avif")/>
                     </div>
                 </div>
             </div>
-            <div class="uc-container uc-road-content">
-                <div class="uc-road-title-wrap">
-                    <div class="uc-road-title">
-                        <h2 class="uc-heading uc-h2">
-                            <span class="uc-note">"Reliability"</span>
+            <div class="qa-container qa-road-content">
+                <div class="qa-road-title-wrap">
+                    <div class="qa-road-title">
+                        <h2 class="qa-heading qa-h2">
+                            <span class="qa-note">"Reliability"</span>
                             <br/>
                             "at every milestone"
                         </h2>
-                        <p class="uc-fs-18 uc-road-desc">
+                        <p class="qa-fs-18 qa-road-desc">
                             "With every service under one roof and one accountable team, your supply chain moves the way your business demands: predictably, transparently, and without excuses."
                         </p>
                     </div>
                 </div>
-                <ul class="uc-road-features">
+                <ul class="qa-road-features">
                     {FEATURES
                         .iter()
                         .map(|f| {
                             view! {
                                 <li>
-                                    <div class="uc-road-feature-ic"><Img src=asset(&format!("img/{}", f.icon))/></div>
-                                    <h3 class="uc-heading uc-h6">{f.title}</h3>
-                                    <p class="uc-fs-16">{f.desc}</p>
+                                    <div class="qa-road-feature-ic"><Img src=asset(&format!("img/{}", f.icon))/></div>
+                                    <h3 class="qa-heading qa-h6">{f.title}</h3>
+                                    <p class="qa-fs-16">{f.desc}</p>
                                 </li>
                             }
                         })
@@ -212,7 +212,7 @@ fn Road() -> impl IntoView {
 #[component]
 pub fn Services() -> impl IntoView {
     view! {
-        <section class="uc-service" data-theme="light" id="services">
+        <section class="qa-service" data-theme="light" id="services">
             <CraneScene/>
             <OurServices/>
             <Road/>
