@@ -548,14 +548,6 @@ html.lenis body {
 @keyframes qa-rise {
   from { transform: translateY(100%); opacity: 0; }
 }
-@keyframes qa-marquee {
-  to { transform: translateX(-50%); }
-}
-.qa-marquee {
-  display: flex;
-  width: max-content;
-  animation: qa-marquee 40s linear infinite;
-}
 
 /* ---------- header ---------- */
 .qa-header {
@@ -622,12 +614,12 @@ html.lenis body {
 .qa-hero-grid { position: relative; height: 100%; opacity: calc(1 - var(--p, 0) * 1.5); }
 .qa-hero-star { opacity: calc(0.6 - var(--p, 0) * 0.8); }
 .qa-hero-text {
-  grid-column: 5 / 12;
+  grid-column: 2 / 9;
   align-self: end;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0 0 4rem 4rem;
+  padding: 0 0 calc(4rem + 20vh) 4rem;
 }
 .qa-hero-text .qa-h1 { margin-top: 1rem; }
 .qa-hero-desc { margin-top: 4rem; max-width: 33rem; color: rgba(255, 255, 255, 0.7); }
@@ -674,7 +666,7 @@ html.lenis body {
 /* ---------- services ---------- */
 .qa-service { position: relative; background: #fff; --u: var(--qa-u); }
 
-.qa-crane-wrap { position: relative; z-index: 1; height: 700vh; }
+.qa-crane-wrap { position: relative; z-index: 3; height: 700vh; }
 .qa-crane-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; opacity: calc(1 - var(--out, 0)); }
 .qa-scene { position: absolute; inset: 0; transform: translateX(calc((1 - var(--in, 0)) * -120 * var(--u))); }
 .qa-crane-canvas {
@@ -712,9 +704,10 @@ html.lenis body {
   .qa-crane-trailer { left: calc((30.3 - 38) * var(--u)); }
 }
 
-/* starts two screens early: its stick is pinned under the crane scene for that scene's last screen */
-.qa-os-wrap { position: relative; height: 600vh; margin-top: -200vh; }
-.qa-os-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; --turn: 0; }
+/* starts two screens early: its stick is pinned under the crane scene for that scene's last screen;
+   its own last screen is pinned over the road scene, then it fades */
+.qa-os-wrap { position: relative; z-index: 2; height: 700vh; margin-top: -200vh; }
+.qa-os-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; --turn: 0; opacity: calc(1 - var(--out, 0)); }
 .qa-os-label {
   position: absolute;
   top: calc(11 * var(--u));
@@ -736,8 +729,8 @@ html.lenis body {
 }
 .qa-os-band {
   position: absolute;
-  inset: calc(40vh - var(--turn) * 20vh) 0 calc(var(--turn) * 20vh);
-  background: var(--qa-black) url("/sites/quoc-an/img/road-line-big.svg") repeat-x;
+  inset: calc(40vh - var(--turn) * 26vh) 0 calc(var(--turn) * 14vh);
+  background: url("/sites/quoc-an/img/road-lamp.svg") repeat-x, var(--qa-black) url("/sites/quoc-an/img/road-line-big.svg") repeat-x;
   background-size: auto calc(var(--turn) * 100%);
   background-position: calc(var(--roll, 0) * -600 * var(--u)) 50%;
   color: #fff;
@@ -771,28 +764,29 @@ html.lenis body {
   .qa-os-btn { bottom: 3.2rem; }
 }
 
-.qa-road-wrap { position: relative; z-index: 1; background: rgb(255 255 255 / calc(1 - var(--out, 0))); }
+.qa-road-wrap { position: relative; z-index: 1; margin-top: -200vh; background: rgb(255 255 255 / calc(1 - var(--out, 0))); }
 .qa-road-pin { position: absolute; inset: 0; pointer-events: none; }
 .qa-road-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; --turn: 0; }
 .qa-road-band {
   position: absolute;
   left: 50%;
-  top: calc(20vh * (1 - var(--turn)));
-  bottom: calc(20vh * (1 - var(--turn)));
-  width: calc(100% - (100% - 24.4 * var(--u)) * var(--turn));
+  top: calc(14vh * (1 - var(--turn)));
+  bottom: calc(14vh * (1 - var(--turn)));
+  width: calc(100% - (100% - 29.28 * var(--u)) * var(--turn));
   transform: translateX(-50%);
   background: var(--qa-black);
   opacity: calc(1 - var(--out, 0));
 }
 .qa-road-dash { position: absolute; inset: 0; }
 .qa-road-dash-h {
-  background: url("/sites/quoc-an/img/road-line-big.svg") repeat-x;
+  background: url("/sites/quoc-an/img/road-lamp.svg") repeat-x, url("/sites/quoc-an/img/road-line-big.svg") repeat-x;
   background-size: auto 100%;
-  background-position: calc(var(--drive, 0) * -900 * var(--u) - var(--flow, 0) * 300 * var(--u)) 0;
+  /* starts where "Our services" leaves its lines (--roll = 1), so the hand-off has no jump */
+  background-position: calc(-600 * var(--u) - var(--drive, 0) * 900 * var(--u) - var(--flow, 0) * 300 * var(--u)) 0;
   opacity: calc(1 - var(--turn) * 2);
 }
 .qa-road-dash-v {
-  background: url("/sites/quoc-an/img/road-line-ver.svg") repeat-y;
+  background: url("/sites/quoc-an/img/road-lamp-ver.svg") repeat-y, url("/sites/quoc-an/img/road-line-ver.svg") repeat-y;
   background-size: 100% auto;
   background-position: 0 calc(var(--flow, 0) * 400 * var(--u));
   opacity: calc(var(--turn) * 2 - 1);
@@ -815,7 +809,7 @@ html.lenis body {
   .qa-road-truck { --road-x: 0; }
 }
 /* the extra bottom run leaves room for the hand-off to the ship after the truck has turned */
-.qa-road-content { position: relative; z-index: 1; padding-top: 180vh; padding-bottom: 160vh; opacity: calc(1 - var(--out, 0)); }
+.qa-road-content { position: relative; z-index: 1; padding-top: 280vh; padding-bottom: 160vh; opacity: calc(1 - var(--out, 0)); }
 .qa-road-title-wrap { grid-column: 1 / 7; }
 .qa-road-title { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 13rem 0 9rem; }
 .qa-road-desc { max-width: 40rem; }
@@ -824,7 +818,7 @@ html.lenis body {
 .qa-road-features .qa-h6 { margin-top: 1.7rem; max-width: 18rem; }
 .qa-road-features p { margin-top: 1.6rem; max-width: 35rem; color: rgba(17, 17, 17, 0.72); }
 @media (max-width: 991px) {
-  .qa-road-content { padding-top: 160vh; }
+  .qa-road-content { padding-top: 260vh; }
   .qa-road-title { position: static; height: auto; padding: 0; gap: 2.4rem; }
   .qa-road-title,
   .qa-road-features li { background: rgba(255, 255, 255, 0.94); padding: 2.4rem; }
@@ -882,11 +876,11 @@ html.lenis body {
   position: absolute;
   top: 50%;
   left: 0;
-  width: calc(224 * var(--u));
+  width: calc(109.76 * var(--u)); /* 0.7 x 0.7 of the source */
   aspect-ratio: 2221 / 2211;
   transform: translate(calc(-110% + var(--fly) * (100vw + 110% * 1.0)), -50%);
 }
-.qa-testi-plane-shadow { width: calc(112 * var(--u)); margin: calc(8 * var(--u)) 0 0 calc(70 * var(--u)); opacity: 0.6; }
+.qa-testi-plane-shadow { width: calc(54.88 * var(--u)); margin: calc(3.92 * var(--u)) 0 0 calc(34.3 * var(--u)); opacity: 0.6; }
 .qa-testi-grid { position: relative; row-gap: 0; }
 .qa-testi-title { grid-column: 5 / 12; }
 .qa-testi-desc { grid-column: 14 / 17; align-self: end; color: rgba(17, 17, 17, 0.72); }
@@ -972,8 +966,7 @@ html.lenis body {
 .qa-footer-line-a { grid-column: 1 / 4; }
 .qa-footer-line-b { grid-column: 5 / 17; }
 .qa-footer-socials,
-.qa-footer-company,
-.qa-footer-pay { grid-row: 3; margin-top: 6.4rem; }
+.qa-footer-company { grid-row: 3; margin-top: 6.4rem; }
 .qa-footer-socials { grid-column: 1 / 5; }
 .qa-footer-social-list { display: flex; gap: 0.6rem; }
 .qa-footer-social { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; border: max(1px, 0.1rem) solid rgba(17, 17, 17, 0.2); transition: background-color 0.3s; }
@@ -984,24 +977,10 @@ html.lenis body {
 .qa-footer-company a { transition: opacity 0.3s; }
 .qa-footer-company a:hover { opacity: 0.6; }
 .qa-footer-company a[aria-current="page"] { color: var(--qa-blue); }
-.qa-footer-pay { grid-column: 13 / 17; }
-.qa-footer-pay-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 2.4rem; }
-.qa-footer-pay-list img { width: 3.6rem; height: auto; }
-.qa-footer-info { grid-column: 5 / 17; grid-row: 4; margin-top: 8rem; padding-bottom: 3.2rem; border-bottom: max(1px, 0.1rem) solid var(--qa-line); overflow: hidden; }
-.qa-footer-switch { display: inline-flex; padding: 0.4rem; border-radius: 999px; background: var(--qa-sf); }
-.qa-footer-switch button { padding: 0.9rem 1.3rem; border: 0; border-radius: 999px; background: none; color: inherit; cursor: pointer; }
-.qa-footer-switch button[aria-selected="true"] { background: #fff; }
-.qa-footer-marquee { margin-top: 1.6rem; overflow: hidden; }
-.qa-footer-marquee .qa-marquee { animation-duration: 60s; }
-.qa-footer-marquee .qa-marquee:hover,
-.qa-footer-marquee[data-paused] .qa-marquee { animation-play-state: paused; }
-.qa-footer-marquee a { display: inline-flex; align-items: center; color: rgba(17, 17, 17, 0.16); white-space: nowrap; transition: color 0.3s; }
-.qa-footer-marquee a:hover { color: var(--qa-black); }
-.qa-footer-marquee i { padding: 0 1.6rem; font-style: normal; }
 .qa-footer-thumb,
 .qa-footer-address,
 .qa-footer-contact,
-.qa-footer-map { grid-row: 5; margin-top: 4.8rem; }
+.qa-footer-map { grid-row: 5; margin-top: 8rem; }
 .qa-footer-thumb { grid-column: 1 / 4; position: relative; height: 18.6rem; }
 .qa-footer-thumb img { object-fit: cover; }
 .qa-footer-address { grid-column: 5 / 9; }
@@ -1011,17 +990,17 @@ html.lenis body {
 .qa-footer-map { grid-column: 13 / 17; position: relative; height: 19.8rem; }
 .qa-footer-map img { object-position: left top; }
 .qa-footer-map::after {
-  /* office pins: Hong Kong, China, Melbourne, Auckland (positions read off the source render) */
+  /* head office pin: Ho Chi Minh City = map.png pixel (478.5, 181); the map fills the width
+     from the top-left, so x is a % of the width and y a width-relative margin */
   content: "";
   position: absolute;
-  left: 75.8%;
-  top: 53.3%;
+  left: calc(478.5 / 624 * 100%);
+  top: 0;
   width: 0.6rem;
   height: 0.6rem;
-  margin: -0.3rem;
+  margin: calc(181 / 624 * 100% - 0.3rem) 0 0 -0.3rem;
   border-radius: 50%;
   background: var(--qa-blue);
-  box-shadow: 0 1.2rem 0 var(--qa-blue), 4.2rem 6.6rem 0 var(--qa-blue), 7.8rem 6.6rem 0 var(--qa-blue);
 }
 .qa-footer-bot { grid-column: 1 / 17; grid-row: 6; display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 5.4rem; padding: 1.6rem 0; border-top: max(1px, 0.1rem) solid var(--qa-line); color: rgba(17, 17, 17, 0.72); }
 .qa-footer-legal { display: flex; gap: 1.2rem; }
@@ -1032,8 +1011,6 @@ html.lenis body {
   .qa-footer-line-a { display: none; }
   .qa-footer-socials,
   .qa-footer-company,
-  .qa-footer-pay,
-  .qa-footer-info,
   .qa-footer-thumb,
   .qa-footer-address,
   .qa-footer-contact,

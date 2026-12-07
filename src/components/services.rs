@@ -6,7 +6,7 @@ use super::Img;
 use crate::{
     content::{FEATURES, SERVICES, asset, src},
     motion::{
-        FrameSequence, after_lead, ease_in_out, frame_urls, on_scroll_progress, phone, seg, set_var, viewport_h, viewport_w, win,
+        FrameSequence, ease_in_out, frame_urls, on_scroll_progress, phone, seg, set_var, viewport_h, viewport_w, win,
     },
 };
 
@@ -142,8 +142,11 @@ fn OurServices() -> impl IntoView {
         let seq = FrameSequence::new(canvas, frame_urls("truck", 45, frame_step()), false);
         let wrap: HtmlElement = wrap.into();
         on_scroll_progress(wrap.clone(), move |p| {
-            // the first screen is spent under the crane scene as it fades out
-            let p = after_lead(p, screens_in(&wrap, p).1);
+            // the first screen is spent under the crane scene as it fades out, the last one on top of
+            // the pinned road scene (which starts on this scene's final frame) while this one fades
+            let (v, range) = screens_in(&wrap, p);
+            let p = seg(v, 1.0, range - 1.0);
+            set_var(&el, "--out", seg(v, range - 1.0, range - 0.7));
             let slide = seg(p, 0.06, 0.7);
             let max = (tr.scroll_width() as f64 - viewport_w()).max(0.0);
             let x = -slide * max + 0.0; // + 0.0 turns -0 into 0, as JS prints it
@@ -229,6 +232,8 @@ fn Road() -> impl IntoView {
         on_scroll_progress(h.clone(), move |p| {
             // the turn happens within the first ~2 screens of the run, regardless of the content height
             let (vh, screens) = screens_in(&h, p);
+            // the first screen is spent under "Our services" as it fades out
+            let (vh, screens) = ((vh - 1.0).max(0.0), screens - 1.0);
             set_var(&el, "--drive", seg(vh, 0.0, 0.8));
             set_var(&el, "--turn", ease_in_out(seg(vh, 0.8, 1.8)));
             set_var(&el, "--flow", vh);

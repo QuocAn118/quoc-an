@@ -1,9 +1,8 @@
 use leptos::prelude::*;
 
 use super::Img;
-use crate::motion::observe_intersection;
 use crate::content::{
-    EMAIL, FOOTER_COMPANY, FOOTER_INDUSTRIES, FOOTER_SERVICES, HOTLINE, INSIGHTS, LEGAL, OFFICES, PAYMENTS, SOCIALS, asset, src,
+    EMAIL, FOOTER_COMPANY, HOTLINE, INSIGHTS, LEGAL, OFFICES, SOCIALS, asset, src,
 };
 
 #[component]
@@ -81,16 +80,6 @@ pub fn Cta() -> impl IntoView {
 
 #[component]
 pub fn Footer() -> impl IntoView {
-    let tab = RwSignal::new("industries");
-    // the marquee animation runs forever; pause it while the footer is off screen
-    let marquee = NodeRef::<leptos::html::Div>::new();
-    marquee.on_load(|el| {
-        let target = el.clone();
-        observe_intersection(&target, None, None, move |hit, _| {
-            let _ = if hit { el.remove_attribute("data-paused") } else { el.set_attribute("data-paused", "") };
-        });
-    });
-
     view! {
         <footer class="qa-footer" data-theme="light" id="contact">
             <div class="qa-container qa-footer-grid">
@@ -145,90 +134,6 @@ pub fn Footer() -> impl IntoView {
                     </ul>
                 </div>
 
-                <div class="qa-footer-pay">
-                    <p class="qa-mono qa-fs-10 qa-footer-label">"Secure Payments"</p>
-                    <p class="qa-fs-14 qa-medium qa-soft">
-                        "Payments secured via PCI-DSS compliant gateway." <br /> "Card details are not stored."
-                    </p>
-                    <div class="qa-footer-pay-list">
-                        {PAYMENTS
-                            .iter()
-                            .map(|&p| {
-                                view! {
-                                    <img
-                                        src=asset(&format!("icons/pay-{p}.svg"))
-                                        alt=p
-                                        width="34"
-                                        height="24"
-                                        decoding="async"
-                                        loading="lazy"
-                                        style="color:transparent"
-                                    />
-                                }
-                            })
-                            .collect_view()}
-                    </div>
-                </div>
-
-                <div class="qa-footer-info">
-                    <div class="qa-footer-switch" role="tablist" aria-label="Footer lists">
-                        {["industries", "services"]
-                            .into_iter()
-                            .map(|t| {
-                                view! {
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected=move || (tab.get() == t).to_string()
-                                        class="qa-mono qa-fs-10"
-                                        on:click=move |_| tab.set(t)
-                                    >
-                                        {t}
-                                    </button>
-                                }
-                            })
-                            .collect_view()}
-                    </div>
-                    <div class="qa-footer-marquee" node_ref=marquee>
-                        // Recreated on tab change (React `key={tab}`), which restarts the CSS marquee animation.
-                        {move || {
-                            let (items, href) = if tab.get() == "industries" {
-                                (FOOTER_INDUSTRIES, "/industries")
-                            } else {
-                                (FOOTER_SERVICES, "/services")
-                            };
-                            view! {
-                                <div class="qa-marquee">
-                                    {[0, 1]
-                                        .into_iter()
-                                        .map(|copy| {
-                                            view! {
-                                                <span aria-hidden=(copy == 1).to_string()>
-                                                    {items
-                                                        .iter()
-                                                        .map(|&it| {
-                                                            view! {
-                                                                <a
-                                                                    href=src(href)
-                                                                    class="qa-fs-32 qa-medium"
-                                                                    tabindex={if copy == 1 { "-1" } else { "0" }}
-                                                                >
-                                                                    {it}
-                                                                    <i aria-hidden="true">"·"</i>
-                                                                </a>
-                                                            }
-                                                        })
-                                                        .collect_view()}
-                                                </span>
-                                            }
-                                        })
-                                        .collect_view()}
-                                </div>
-                            }
-                        }}
-                    </div>
-                </div>
-
                 <div class="qa-footer-thumb"><Img src=asset("img/footer-thumb.jpg") /></div>
 
                 <div class="qa-footer-address">
@@ -264,7 +169,7 @@ pub fn Footer() -> impl IntoView {
                 </div>
 
                 <div class="qa-footer-map">
-                    <Img src=asset("img/map.png") alt="Map of offices across Australia, New Zealand, Hong Kong and China" />
+                    <Img src=asset("img/map.png") alt="Map showing our head office in Ho Chi Minh City, Vietnam" />
                 </div>
 
                 <div class="qa-footer-bot">

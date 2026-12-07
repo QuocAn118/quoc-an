@@ -151,16 +151,6 @@ pub const FOOTER_COMPANY: [Link; 9] = [
     Link { label: "Careers", href: "/careers" }, Link { label: "Community", href: "/community" }, Link { label: "Contact us", href: "/contact" },
 ];
 
-pub const FOOTER_INDUSTRIES: [&str; 12] = [
-    "Fashion & Footwear", "Medical & Healthcare", "Retail", "Technology & Electronics", "Energy & Renewables", "Automotive & Industrial Equipment",
-    "Mining & Resources", "Building & Construction", "Project Cargo", "Engineering & Manufacturing", "Food & Beverage", "Agriculture & Commodities",
-];
-
-pub const FOOTER_SERVICES: [&str; 12] = [
-    "Air Freight", "Ocean Freight", "Customs Brokerage", "Warehousing & 3PL", "Project Cargo", "Domestic & Linehaul Transport",
-    "Freight Consolidation Programs", "Cross-Docking & Bypass", "Trade Compliance Advisory", "Supply Chain Optimization", "Quarterly Business Reviews", "Freight & Marine Insurance",
-];
-
 pub const OFFICES: [Link; 4] = [
     Link { label: "Vietnam", href: "https://maps.google.com/?q=Ho+Chi+Minh+City" },
     Link { label: "Singapore", href: "https://maps.google.com/?q=Singapore" },
@@ -179,5 +169,3 @@ pub const SOCIALS: [(&str, &str, &str); 3] = [
     ("Instagram", "social-instagram.svg", "#"),
     ("Facebook", "social-facebook.svg", "#"),
 ];
-
-pub const PAYMENTS: [&str; 9] = ["visa", "mastercard", "discover", "amex", "diners", "jcb", "unionpay", "applepay", "other"];

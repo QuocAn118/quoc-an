@@ -26,6 +26,7 @@ Windows (GNU toolchain): MinGW-w64 must live in a path without spaces (here `C:\
 - Rendering runs on the server too: DOM access only inside `NodeRef::on_load`, `motion::on_mount` or event handlers.
 - Keep markup/class names identical to what `style/main.css` expects.
 - Continuous animations must stop when off-screen or idle (see `motion::raf_loop`).
-- Scene hand-offs overlap: `.qa-os-wrap` and `.qa-why` start 200vh early (negative margin) so their sticks are pinned
-  under the crane/road scene while it fades; their scroll progress skips that first screen (`motion::after_lead`).
+- Scene hand-offs overlap: `.qa-os-wrap`, `.qa-road-wrap` and `.qa-why` start 200vh early (negative margin) so their
+  sticks are pinned under the previous scene (higher z-index) while it fades; their scroll progress skips that first
+  screen. The road starts on the exact last frame of "Our services", so that fade is invisible.
   The pixel constants in `truck_target`/`ship_target` and the `.qa-crane-trailer` box come from the frame/image files.
