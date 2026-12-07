@@ -42,17 +42,6 @@ pub const NAV: [Link; 6] = [
     Link { label: "Contact", href: "/contact" },
 ];
 
-pub const DROPDOWN: [Link; 8] = [
-    Link { label: "Home", href: "/" },
-    Link { label: "About", href: "/about" },
-    Link { label: "Services", href: "/services" },
-    Link { label: "Industries", href: "/industries" },
-    Link { label: "Insights", href: "/insights" },
-    Link { label: "Careers", href: "/careers" },
-    Link { label: "Community", href: "/community" },
-    Link { label: "Contact", href: "/contact" },
-];
-
 pub struct Stat {
     pub value: f64,
     pub decimals: usize,
@@ -132,37 +121,6 @@ pub const TESTIMONIALS: [Testimonial; 3] = [
     },
 ];
 
-pub struct PartnerGroup {
-    pub label: &'static str,
-    /// (alt, default logo: "N" → state-default-logo-N.png, or a filename, hover image).
-    /// The source ships no default image for logo 12.
-    pub logos: &'static [(&'static str, &'static str, &'static str)],
-}
-
-pub const PARTNERS: [PartnerGroup; 2] = [
-    PartnerGroup {
-        label: "airlines",
-        logos: &[
-            ("Air china", "20", "state-hover-logo-20.png"), ("Vietnam Airlines", "23", "state-hover-logo-23.png"), ("British airways", "33", "state-hover-logo-33.png"),
-            ("FUJI Airways", "32", "state-hover-logo-32.png"), ("Malaysia", "31", "state-hover-logo-31.png"), ("China Southern", "30", "state-hover-logo-30.png"),
-            ("Qatar airways", "29", "state-hover-logo-29.png"), ("China eastern", "28", "state-hover-logo-28.png"), ("Qantas", "27", "state-hover-logo-27.png"),
-            ("Air new zealand", "26", "state-default-logo-26.png"), ("Etihad", "25", "state-hover-logo-25.png"), ("Cathay", "24", "state-hover-logo-24.png"),
-            ("Singapore airlines", "22", "state-hover-logo-22.png"), ("UNITED", "21", "state-hover-logo-21.png"), ("Emirates", "19", "logo-1-1-.png"),
-            ("AIR INDIA", "18", "state-hover-logo-18.png"), ("Thai", "16", "state-hover-logo-16.png"),
-        ],
-    },
-    PartnerGroup {
-        label: "shipping lines",
-        logos: &[
-            ("OCOL", "17", "state-hover-logo-17.png"), ("Hamburg", "15", "state-hover-logo-15.png"), ("ZIM", "14", "state-hover-logo-14.png"),
-            ("CMA CGM", "13", "state-hover-logo-13.png"), ("Wallenius wilhelmsen", "state-hover-logo-12.png", "state-hover-logo-12.png"), ("Sinotrans", "11", "state-hover-logo-11.png"),
-            ("NYK line", "10", "state-hover-logo-10.png"), ("K-line", "9", "state-hover-logo-9.png"), ("COSCO", "8", "state-hover-logo-8.png"),
-            ("Evergreen line", "7", "state-hover-logo-7.png"), ("YANG MING", "6", "state-hover-logo-6.png"), ("PIL", "5", "state-hover-logo-5.png"),
-            ("MSC", "4", "state-hover-logo-4.png"), ("HMM", "3", "state-hover-logo-3.png"), ("MAERSK", "2", "logo-3-1-.png"), ("APL", "1", "state-hover-logo-1.png"),
-        ],
-    },
-];
-
 pub struct Insight {
     pub date: &'static str,
     pub region: &'static str,
@@ -178,17 +136,6 @@ pub const INSIGHTS: [Insight; 6] = [
     Insight { date: "September 24, 2026", region: "Asia Pacific", img: "240926.jpg", title: "China–Australia Ocean Freight: Rates Are Moving Higher — What Importers Should Watch", href: "/insights/china-australia-ocean-freight-rates-are-moving-higher----what-importers-should-watch" },
     Insight { date: "September 15, 2026", region: "Featured", img: "2026_wmel_lba.jpeg", title: "United Carriers & Christopher Lebon Named 2026 Local Business Awards Finalists", href: "/insights/insights-united-carriers-christopher-lebon-2026-local-business-awards-finalists" },
     Insight { date: "September 8, 2026", region: "Asia Pacific", img: "china-short-cut.jpg", title: "China Set to Open Pinglu Canal – Its New Shortcut to South-East Asia", href: "/insights/china-set-to-open-pinglu-canal---its-new-shortcut-to-south-east-asia" },
-];
-
-pub const FAQS: [(&str, &str); 8] = [
-    ("What does United Carriers do?", "United Carriers is a global freight forwarding and logistics provider delivering end-to-end supply chain solutions, including airfreight, seafreight, customs brokerage, warehousing, and transport."),
-    ("What industries do you specialise in?", "We support a broad range of industries including retail, fashion, food & beverage, industrial, project cargo, and technology."),
-    ("What shipping methods do you offer?", "We offer airfreight, seafreight (FCL & LCL), breakbulk, RO/RO, and multimodal transport solutions."),
-    ("Do you provide customs clearance services?", "Yes, we offer in-house customs brokerage to manage import and export clearances efficiently."),
-    ("How is freight pricing calculated?", "Pricing depends on factors such as shipment size, weight, origin, destination, mode of transport, and current market conditions."),
-    ("Do you offer warehousing and 3PL services?", "Yes, we provide storage, pick and pack, inventory management, and distribution solutions."),
-    ("Can you handle oversized or heavy cargo?", "Yes, we specialise in project cargo including out-of-gauge (OOG) and heavy lift shipments."),
-    ("How do I request a quote?", "You can contact us via our website, email, or phone with your shipment details."),
 ];
 
 pub const FOOTER_COMPANY: [Link; 9] = [

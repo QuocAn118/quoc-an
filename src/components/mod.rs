@@ -1,4 +1,3 @@
-pub mod chrome;
 pub mod globe;
 pub mod header;
 pub mod hero;

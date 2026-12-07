@@ -1,16 +1,10 @@
-use std::{
-    cell::Cell,
-    rc::Rc,
-};
-
-use leptos::{ev, html, prelude::*};
+use leptos::{html, prelude::*};
 
 use super::Img;
 use crate::{
     content::{FEATURES, SERVICES, asset, src},
     motion::{
-        FrameSequence, ease_in_out, frame_urls, observe_intersection, on_scroll_progress, raf_loop, scroll_y,
-        seg, set_var, viewport_h, viewport_w,
+        FrameSequence, ease_in_out, frame_urls, on_scroll_progress, seg, set_var, viewport_h, viewport_w,
     },
 };
 
@@ -21,60 +15,6 @@ const ROTATE_END: f64 = 177.0 / CRANE_FRAMES;
 
 fn crane_urls() -> Vec<String> {
     [frame_urls("crane-lift", 80), frame_urls("crane-rotate", 97), frame_urls("crane-put", 49)].concat()
-}
-
-/// Scroll-speed readout ("00 km/h") pinned at the top-left of the services run.
-/// Unlike the source's endless rAF loop, it only runs while the section is near the viewport and
-/// stops once the readout has settled at "00"; a scroll restarts it.
-#[component]
-fn Speed(section: NodeRef<html::Section>) -> impl IntoView {
-    let num = NodeRef::<html::Span>::new();
-    num.on_load(move |span| {
-        let Some(section) = section.get_untracked() else { return };
-        let visible = Rc::new(Cell::new(false));
-        let last: Rc<Cell<Option<(f64, f64)>>> = Rc::new(Cell::new(None)); // (scrollY, time) of the previous frame
-        let shown = Cell::new(0.0);
-        let start = raf_loop({
-            let visible = visible.clone();
-            move |t| {
-                let y = scroll_y();
-                // first frame after a (re)start only sets the baseline, so it can't produce a spike
-                let Some((ly, lt)) = last.replace(Some((y, t))) else { return true };
-                let v = (y - ly).abs() / (t - lt).max(1.0); // px per ms
-                let mut s = shown.get() + ((v * 40.0).min(99.0) - shown.get()) * 0.1;
-                let idle = v == 0.0 && s < 0.5;
-                if idle {
-                    s = 0.0;
-                }
-                shown.set(s);
-                span.set_text_content(Some(&format!("{:02}", s.round() as i64)));
-                let keep = visible.get() && !idle;
-                if !keep {
-                    last.set(None);
-                }
-                keep
-            }
-        });
-        let s = start.clone();
-        let vis = visible.clone();
-        window_event_listener(ev::scroll, move |_| {
-            if vis.get() {
-                s()
-            }
-        });
-        // a screen of margin so the readout is already tracking when the section scrolls in
-        observe_intersection(&section, Some("100% 0px"), None, move |hit, _| {
-            visible.set(hit);
-            if hit {
-                start()
-            }
-        });
-    });
-    view! {
-        <div class="uc-speed uc-mono uc-fs-12" aria-hidden="true">
-            <span node_ref=num>"00"</span>" km/h"
-        </div>
-    }
 }
 
 #[component]
@@ -264,10 +204,8 @@ fn Road() -> impl IntoView {
 
 #[component]
 pub fn Services() -> impl IntoView {
-    let section = NodeRef::<html::Section>::new();
     view! {
-        <section node_ref=section class="uc-service" data-theme="light" id="services">
-            <Speed section=section/>
+        <section class="uc-service" data-theme="light" id="services">
             <CraneScene/>
             <OurServices/>
             <Road/>

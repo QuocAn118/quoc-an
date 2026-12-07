@@ -2,69 +2,8 @@ use leptos::prelude::*;
 
 use super::Img;
 use crate::content::{
-    FAQS, FOOTER_COMPANY, FOOTER_INDUSTRIES, FOOTER_SERVICES, INSIGHTS, LEGAL, OFFICES, PARTNERS, PAYMENTS, SOCIALS, asset, src,
+    FOOTER_COMPANY, FOOTER_INDUSTRIES, FOOTER_SERVICES, INSIGHTS, LEGAL, OFFICES, PAYMENTS, SOCIALS, asset, src,
 };
-
-const COLS: usize = 5;
-
-fn logo_file(def: &str) -> String {
-    if def.ends_with(".png") { def.to_string() } else { format!("state-default-logo-{def}.png") }
-}
-
-#[component]
-pub fn Partners() -> impl IntoView {
-    view! {
-        <section class="uc-partners" data-theme="light">
-            <div class="uc-container">
-                {PARTNERS
-                    .iter()
-                    .map(|g| {
-                        let empty = (COLS - g.logos.len() % COLS) % COLS;
-                        view! {
-                            <div class="uc-partners-group">
-                                <div class="uc-partners-label">
-                                    <p class="uc-fs-16 uc-medium">"Our partners"</p>
-                                    <p class="uc-heading uc-fs-16">{g.label}</p>
-                                </div>
-                                <ul class="uc-partners-grid">
-                                    {g
-                                        .logos
-                                        .iter()
-                                        .map(|&(alt, def, hover)| {
-                                            view! {
-                                                <li class="uc-partners-item">
-                                                    <i class="uc-dot tl"></i><i class="uc-dot tr"></i><i class="uc-dot bl"></i><i class="uc-dot br"></i>
-                                                    <div class="uc-partners-logo">
-                                                        <Img src=asset(&format!("img/{}", logo_file(def))) alt=alt />
-                                                    </div>
-                                                    <div class="uc-partners-logo uc-partners-logo-hover" aria-hidden="true">
-                                                        <Img src=asset(&format!("img/{hover}")) />
-                                                    </div>
-                                                </li>
-                                            }
-                                        })
-                                        .collect_view()}
-                                    {(0..empty)
-                                        .map(|_| {
-                                            view! {
-                                                <li class="uc-partners-item is-empty" aria-hidden="true">
-                                                    <i class="uc-dot tl"></i><i class="uc-dot tr"></i><i class="uc-dot bl"></i><i class="uc-dot br"></i>
-                                                </li>
-                                            }
-                                        })
-                                        .collect_view()}
-                                </ul>
-                            </div>
-                        }
-                    })
-                    .collect_view()}
-            </div>
-            <div class="uc-partners-bg" aria-hidden="true">
-                <Img src=asset("img/partners-bg-1-.avif") />
-            </div>
-        </section>
-    }
-}
 
 #[component]
 pub fn Insights() -> impl IntoView {
@@ -116,54 +55,6 @@ pub fn Insights() -> impl IntoView {
                             }
                         })
                         .collect_view()}
-                </div>
-            </div>
-        </section>
-    }
-}
-
-#[component]
-pub fn Faq() -> impl IntoView {
-    let open = RwSignal::new(None::<usize>);
-    view! {
-        <section class="uc-faq" data-theme="light">
-            <div class="uc-container uc-faq-grid">
-                <div class="uc-faq-head">
-                    <h2 class="uc-heading uc-h2">"F.A.Q"</h2>
-                    <p class="uc-fs-16 uc-soft">"Straightforward answers, so you can move forward with confidence."</p>
-                </div>
-                <ul class="uc-faq-list">
-                    {FAQS
-                        .iter()
-                        .enumerate()
-                        .map(|(i, &(q, a))| {
-                            let is_open = move || (open.get() == Some(i)).to_string();
-                            view! {
-                                <li class="uc-faq-item" data-open=is_open>
-                                    <button
-                                        type="button"
-                                        class="uc-faq-q"
-                                        aria-expanded=is_open
-                                        aria-controls=format!("uc-faq-{i}")
-                                        on:click=move |_| open.update(|o| *o = if *o == Some(i) { None } else { Some(i) })
-                                    >
-                                        <span class="uc-mono uc-fs-10">{format!("{:02}", i + 1)}</span>
-                                        <span class="uc-fs-16 uc-medium">{q}</span>
-                                        <i class="uc-faq-dot"></i>
-                                    </button>
-                                    <div id=format!("uc-faq-{i}") class="uc-faq-a" role="region">
-                                        <div>
-                                            <p class="uc-fs-16 uc-soft">{a}</p>
-                                        </div>
-                                    </div>
-                                </li>
-                            }
-                        })
-                        .collect_view()}
-                </ul>
-                <div class="uc-faq-sub">
-                    <p class="uc-fs-16">"Still have questions? Our team is here to help."</p>
-                    <a href="mailto:contact@unitedcarriers.com" class="uc-mono uc-fs-12 uc-hover-line">"Email us"</a>
                 </div>
             </div>
         </section>

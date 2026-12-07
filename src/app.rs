@@ -1,10 +1,9 @@
 use leptos::prelude::*;
 
 use crate::components::{
-    chrome::Cursor,
     header::Header,
     hero::{Hero, Intro},
-    lower::{Cta, Faq, Footer, Insights, Partners},
+    lower::{Cta, Footer, Insights},
     services::Services,
     why::{Testimonials, Why},
 };
@@ -57,13 +56,10 @@ pub fn App() -> impl IntoView {
                 <Services />
                 <Why />
                 <Testimonials />
-                <Partners />
                 <Insights />
-                <Faq />
                 <Cta />
             </main>
             <Footer />
-            <Cursor />
         </div>
     }
 }

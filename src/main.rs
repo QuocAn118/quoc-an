@@ -20,11 +20,9 @@ async fn main() {
         })
         .fallback(leptos_axum::file_and_error_handler(shell))
         .with_state(options)
-        // assets never change in place, so let browsers keep them for a day
-        .layer(SetResponseHeaderLayer::if_not_present(
-            header::CACHE_CONTROL,
-            header::HeaderValue::from_static("public, max-age=86400"),
-        ))
+        // file names carry no hash, so browsers must revalidate (cheap 304s) or they'd keep old pages
+        // shortcut: images/frames revalidate too, give /sites/ a long max-age if that ever shows up in profiles
+        .layer(SetResponseHeaderLayer::if_not_present(header::CACHE_CONTROL, header::HeaderValue::from_static("no-cache")))
         .layer(CompressionLayer::new());
 
     let listener = tokio::net::TcpListener::bind(&addr).await.expect("bind");
