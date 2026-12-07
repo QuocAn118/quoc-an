@@ -674,8 +674,8 @@ html.lenis body {
 /* ---------- services ---------- */
 .qa-service { position: relative; background: #fff; --u: var(--qa-u); }
 
-.qa-crane-wrap { position: relative; height: 550vh; }
-.qa-crane-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
+.qa-crane-wrap { position: relative; z-index: 1; height: 700vh; }
+.qa-crane-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; opacity: calc(1 - var(--out, 0)); }
 .qa-scene { position: absolute; inset: 0; transform: translateX(calc((1 - var(--in, 0)) * -120 * var(--u))); }
 .qa-crane-canvas {
   position: absolute;
@@ -684,27 +684,36 @@ html.lenis body {
   width: calc(158 * var(--u));
   height: calc(88.9 * var(--u));
   transform: translateX(calc(var(--shift, 0) * 31.2 * var(--u)));
+  opacity: calc(1 - var(--crane-out, 0));
 }
 .qa-crane-stack { position: absolute; z-index: 1; left: calc(108 * var(--u)); bottom: calc(9.8 * var(--u)); display: flex; opacity: var(--stack, 1); }
 .qa-crane-cont { position: relative; width: calc(18.3 * var(--u)); height: calc(22 * var(--u)); }
+/* sized and placed so only-container.avif lands exactly on the container of the last crane frame */
 .qa-crane-trailer {
   position: absolute;
   z-index: 1;
-  left: calc(94 * var(--u));
-  bottom: calc(9.8 * var(--u));
-  width: calc(135 * var(--u));
-  height: calc(31 * var(--u));
-  transform: translateX(calc((1 - var(--trailer, 0)) * 90 * var(--u)));
+  left: calc(30.3 * var(--u));
+  bottom: calc(9.63 * var(--u));
+  width: calc(131.06 * var(--u));
+  height: calc(30.21 * var(--u));
+  transform-origin: 0 100%;
+  transform:
+    translate(calc((1 - var(--trailer, 0)) * 145 * var(--u) + var(--move, 0) * var(--mx, 0) * 1px), calc(var(--move, 0) * var(--my, 0) * 1px))
+    scale(calc(1 + var(--move, 0) * (var(--ms, 1) - 1)));
 }
+.qa-crane-load { position: absolute; inset: 0; opacity: var(--crane-out, 0); }
 .qa-crane-trailer img { object-position: left bottom; }
 .qa-wheel { position: absolute; left: calc(var(--x) * 100%); top: 85%; width: 7%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(calc(var(--trailer, 0) * -720deg)); }
-.qa-land { position: absolute; z-index: 2; inset: auto 0 0; height: calc(9.8 * var(--u)); background: var(--qa-black); }
+/* rises to where the "Our services" band starts as the truck settles there */
+.qa-land { position: absolute; z-index: 2; inset: auto 0 0; height: calc(9.8 * var(--u) + var(--move, 0) * (60vh - 9.8 * var(--u))); background: var(--qa-black); }
 @media (max-width: 767px) {
   /* centre the crane in the narrower frame; the stack and trailer run off to the right */
   .qa-scene { left: calc(-38 * var(--u)); right: auto; width: calc(172.8 * var(--u)); }
+  .qa-crane-trailer { left: calc((30.3 - 38) * var(--u)); }
 }
 
-.qa-os-wrap { position: relative; height: 500vh; }
+/* starts two screens early: its stick is pinned under the crane scene for that scene's last screen */
+.qa-os-wrap { position: relative; height: 600vh; margin-top: -200vh; }
 .qa-os-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; --turn: 0; }
 .qa-os-label {
   position: absolute;
@@ -762,7 +771,7 @@ html.lenis body {
   .qa-os-btn { bottom: 3.2rem; }
 }
 
-.qa-road-wrap { position: relative; background: #fff; }
+.qa-road-wrap { position: relative; z-index: 1; background: rgb(255 255 255 / calc(1 - var(--out, 0))); }
 .qa-road-pin { position: absolute; inset: 0; pointer-events: none; }
 .qa-road-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; --turn: 0; }
 .qa-road-band {
@@ -773,6 +782,7 @@ html.lenis body {
   width: calc(100% - (100% - 24.4 * var(--u)) * var(--turn));
   transform: translateX(-50%);
   background: var(--qa-black);
+  opacity: calc(1 - var(--out, 0));
 }
 .qa-road-dash { position: absolute; inset: 0; }
 .qa-road-dash-h {
@@ -793,14 +803,19 @@ html.lenis body {
   top: 50%;
   width: calc(74 * var(--u));
   height: calc(20.8 * var(--u));
-  transform: translate(-50%, -50%) translateX(calc((1 - var(--turn)) * var(--road-x, -14.6) * var(--u))) rotate(calc(var(--turn) * 90deg)) scale(calc(1 - var(--turn) * 0.62));
+  opacity: calc(1 - var(--truck-out, 0));
+  transform:
+    translate(-50%, -50%) translate(calc(var(--move, 0) * var(--mx, 0) * 1px), calc(var(--move, 0) * var(--my, 0) * 1px))
+    translateX(calc((1 - var(--turn)) * var(--road-x, -14.6) * var(--u))) rotate(calc(var(--turn) * 90deg))
+    scale(calc((1 - var(--turn) * 0.62) * (1 + var(--move, 0) * (var(--ms, 1) - 1))));
 }
 @media (max-width: 767px) {
   /* narrow screens: keep both trucks centred so the hand-off between scenes lines up */
   .qa-os-truck { left: calc(3 * var(--u)); }
   .qa-road-truck { --road-x: 0; }
 }
-.qa-road-content { position: relative; z-index: 1; padding-top: 180vh; padding-bottom: 30vh; }
+/* the extra bottom run leaves room for the hand-off to the ship after the truck has turned */
+.qa-road-content { position: relative; z-index: 1; padding-top: 180vh; padding-bottom: 160vh; opacity: calc(1 - var(--out, 0)); }
 .qa-road-title-wrap { grid-column: 1 / 7; }
 .qa-road-title { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 13rem 0 9rem; }
 .qa-road-desc { max-width: 40rem; }
@@ -817,7 +832,8 @@ html.lenis body {
 }
 
 /* ---------- why ---------- */
-.qa-why { position: relative; background: #0a2a6b; color: #fff; --u: var(--qa-u); }
+/* starts two screens early: pinned under the road scene for that scene's last screen */
+.qa-why { position: relative; margin-top: -200vh; background: #0a2a6b; color: #fff; --u: var(--qa-u); }
 .qa-why-pin { position: absolute; inset: 0; }
 .qa-why-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; --zoom: 0; --cloud: 0; }
 .qa-why-ocean { position: absolute; inset: 0; }
@@ -842,7 +858,7 @@ html.lenis body {
 .qa-why-cloud-3 { left: -40%; top: 0; width: 120%; height: 90%; }
 .qa-why-cloud-4 { right: -30%; bottom: -20%; width: 90%; height: 100%; }
 .qa-why-white { position: absolute; inset: 0; background: #fff; opacity: calc(var(--cloud) * 0.9 - 0.3); }
-.qa-why-main { position: relative; z-index: 1; padding-top: 220vh; padding-bottom: 170vh; text-shadow: 0 0.2rem 2rem rgba(0, 20, 80, 0.45); }
+.qa-why-main { position: relative; z-index: 1; padding-top: 320vh; padding-bottom: 170vh; text-shadow: 0 0.2rem 2rem rgba(0, 20, 80, 0.45); }
 .qa-why-head { grid-column: 6 / 12; display: flex; flex-direction: column; align-items: center; gap: 1.8rem; text-align: center; }
 .qa-why-list { grid-column: 5 / 13; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20.6rem; row-gap: 12rem; margin-top: 28rem; }
 .qa-why-item { display: flex; flex-direction: column; }

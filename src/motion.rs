@@ -46,6 +46,12 @@ pub fn wrapper_progress(top: f64, height: f64, viewport: f64) -> f64 {
     }
 }
 
+/// Progress of a pinned wrapper whose first screen is spent under the previous scene
+/// (`screens` = scroll range in viewport heights): 0 until one screen in, then 0..1 over the rest.
+pub fn after_lead(p: f64, screens: f64) -> f64 {
+    seg(p * screens, 1.0, screens)
+}
+
 // ---------- DOM basics ----------
 
 pub fn win() -> web_sys::Window {
@@ -345,6 +351,9 @@ mod tests {
         assert_eq!(wrapper_progress(-500.0, 2000.0, 1000.0), 0.5);
         assert_eq!(wrapper_progress(-5000.0, 2000.0, 1000.0), 1.0);
         assert_eq!(wrapper_progress(-10.0, 500.0, 1000.0), 1.0);
+        assert_eq!(after_lead(0.2, 5.0), 0.0);
+        assert_eq!(after_lead(0.6, 5.0), 0.5);
+        assert_eq!(after_lead(1.0, 5.0), 1.0);
     }
 
     #[test]

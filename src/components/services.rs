@@ -1,10 +1,12 @@
 use leptos::{html, prelude::*};
+use wasm_bindgen::JsCast;
+use web_sys::HtmlElement;
 
 use super::Img;
 use crate::{
     content::{FEATURES, SERVICES, asset, src},
     motion::{
-        FrameSequence, ease_in_out, frame_urls, on_scroll_progress, phone, seg, set_var, viewport_h, viewport_w,
+        FrameSequence, after_lead, ease_in_out, frame_urls, on_scroll_progress, phone, seg, set_var, viewport_h, viewport_w, win,
     },
 };
 
@@ -24,22 +26,70 @@ fn crane_urls() -> Vec<String> {
     [frame_urls("crane-lift", 80, s), frame_urls("crane-rotate", 97, s), frame_urls("crane-put", 49, s)].concat()
 }
 
+fn query(sel: &str) -> Option<HtmlElement> {
+    win().document()?.query_selector(sel).ok()??.dyn_into().ok()
+}
+
+/// Screens scrolled into a pinned wrapper, and its total scroll range in screens.
+fn screens_in(wrap: &HtmlElement, p: f64) -> (f64, f64) {
+    let range = (wrap.offset_height() as f64 - viewport_h()) / viewport_h();
+    (p * range, range)
+}
+
+/// Offset (px) and scale that move the loaded trailer onto the first truck frame of "Our services",
+/// whose stick is pinned under this one when the scenes cross-fade.
+fn truck_target(trailer: &HtmlElement) -> Option<(f64, f64, f64)> {
+    let os = query(".qa-os-truck")?;
+    let (w2, h2) = (os.offset_width() as f64, os.offset_height() as f64);
+    // truck/000.avif is 2880x809, truck pixels span x 75..2829, bottom at 749 (contain-fitted)
+    let k2 = (w2 / 2880.0).min(h2 / 809.0);
+    let x = os.offset_left() as f64 + (w2 - 2880.0 * k2) / 2.0 + 75.0 * k2;
+    let bottom = os.offset_top() as f64 + (h2 - 809.0 * k2) / 2.0 + 749.0 * k2;
+    // both offsets are relative to their (pinned, top: 0) sticks, i.e. to the viewport during the fade
+    let (w, h) = (trailer.offset_width() as f64, trailer.offset_height() as f64);
+    // only-car.avif + only-container.avif (2664x614, left-bottom anchored) = the 2663px-wide truck
+    let k1 = (w / 2664.0).min(h / 614.0);
+    let left = trailer.offset_left() as f64;
+    let bot = trailer.offset_top() as f64 + h;
+    Some((x - left, bottom - bot, 2754.0 * k2 / (2663.0 * k1)))
+}
+
 #[component]
 fn CraneScene() -> impl IntoView {
     let wrap = NodeRef::<html::Div>::new();
     let scene = NodeRef::<html::Div>::new();
+    let trailer = NodeRef::<html::Div>::new();
     let canvas = NodeRef::<html::Canvas>::new();
-    // canvas is the last ref in the tree, so wrap and scene are set by the time it loads
+    // canvas is the last ref in the tree, so the others are set by the time it loads
     canvas.on_load(move |canvas| {
-        let (Some(wrap), Some(el)) = (wrap.get_untracked(), scene.get_untracked()) else { return };
+        let (Some(wrap), Some(el), Some(trailer)) = (wrap.get_untracked(), scene.get_untracked(), trailer.get_untracked())
+        else {
+            return;
+        };
+        let wrap: HtmlElement = wrap.into();
+        let trailer: HtmlElement = trailer.into();
         let seq = FrameSequence::new(canvas, crane_urls(), true);
-        on_scroll_progress(wrap.into(), move |p| {
-            let s = seg(p, 0.222, 1.0); // frames scrub from +100vh to +450vh, as the source
-            set_var(&el, "--in", ease_in_out(seg(p, 0.0, 0.2)));
+        on_scroll_progress(wrap.clone(), move |p| {
+            let (v, _) = screens_in(&wrap, p);
+            let s = seg(v, 1.0, 4.5); // frames scrub from +100vh to +450vh, as the source
+            set_var(&el, "--in", ease_in_out(seg(v, 0.0, 0.9)));
             set_var(&el, "--stack", 1.0 - seg(s, LIFT_END, LIFT_END + 0.05));
             // the source eases the crane right while it turns to face the camera
             set_var(&el, "--shift", ease_in_out(seg(s, LIFT_END, ROTATE_END)));
             set_var(&el, "--trailer", ease_in_out(seg(s, LIFT_END + 0.1, ROTATE_END)));
+            // hand-off: the crane lets go (its container is swapped for the one on the trailer, same
+            // pixels), the loaded truck settles where "Our services" draws it, then this scene fades out
+            set_var(&el, "--crane-out", seg(v, 4.5, 4.8));
+            let m = ease_in_out(seg(v, 4.8, 5.5));
+            set_var(&el, "--move", m);
+            if m > 0.0
+                && let Some((dx, dy, k)) = truck_target(&trailer)
+            {
+                set_var(&el, "--mx", dx);
+                set_var(&el, "--my", dy);
+                set_var(&el, "--ms", k);
+            }
+            set_var(&el, "--out", seg(v, 5.5, 5.95));
             seq.show(s);
         });
     });
@@ -54,8 +104,9 @@ fn CraneScene() -> impl IntoView {
                     </div>
                     <canvas node_ref=canvas class="qa-crane-canvas" aria-label="Reach stacker lifting a container" role="img"></canvas>
                 </div>
-                <div class="qa-crane-trailer">
+                <div node_ref=trailer class="qa-crane-trailer">
                     <Img src=asset("img/only-car.avif")/>
+                    <span class="qa-crane-load"><Img src=asset("img/only-container.avif")/></span>
                     // wheels ship as separate images; x = wheel centre as a fraction of the truck width
                     {[0.187, 0.262, 0.34, 0.675, 0.912]
                         .iter()
@@ -89,7 +140,10 @@ fn OurServices() -> impl IntoView {
             return;
         };
         let seq = FrameSequence::new(canvas, frame_urls("truck", 45, frame_step()), false);
-        on_scroll_progress(wrap.into(), move |p| {
+        let wrap: HtmlElement = wrap.into();
+        on_scroll_progress(wrap.clone(), move |p| {
+            // the first screen is spent under the crane scene as it fades out
+            let p = after_lead(p, screens_in(&wrap, p).1);
             let slide = seg(p, 0.06, 0.7);
             let max = (tr.scroll_width() as f64 - viewport_w()).max(0.0);
             let x = -slide * max + 0.0; // + 0.0 turns -0 into 0, as JS prints it
@@ -146,20 +200,51 @@ fn OurServices() -> impl IntoView {
     }
 }
 
+/// Offset (px) and extra scale that put the turned truck's container on the white container of
+/// the ship as "Why us" first shows it (pinned under the road while they cross-fade).
+fn ship_target(truck: &HtmlElement) -> Option<(f64, f64, f64)> {
+    let ship = query(".qa-why-ship")?;
+    let sw = ship.offset_width() as f64;
+    let left = (viewport_w() - sw) / 2.0; // left: 50% + translateX(-50%)
+    let top = ship.offset_top() as f64;
+    // home-ship.avif is 731px wide; the white container spans x 514..594, y 661..1034
+    let (sx, sy, slot) = (left + 554.0 / 731.0 * sw, top + 847.5 / 731.0 * sw, 373.0 / 731.0 * sw);
+    // container-top_view.avif (5760 wide, fills the truck box): container 4357px long, centred
+    // 561.5px behind the truck centre; turned, the truck is drawn at 0.38
+    let w = truck.offset_width() as f64 * 0.38;
+    let k = slot / (4357.0 / 5760.0 * w);
+    let behind = 561.5 / 5760.0 * w * k;
+    Some((sx - viewport_w() / 2.0, sy + behind - viewport_h() / 2.0, k))
+}
+
 #[component]
 fn Road() -> impl IntoView {
     let wrap = NodeRef::<html::Div>::new();
     let stick = NodeRef::<html::Div>::new();
+    let truck = NodeRef::<html::Div>::new();
     stick.on_load(move |el| {
-        let Some(w) = wrap.get_untracked() else { return };
-        let h: web_sys::HtmlElement = w.into();
+        let (Some(w), Some(truck)) = (wrap.get_untracked(), truck.get_untracked()) else { return };
+        let h: HtmlElement = w.into();
+        let truck: HtmlElement = truck.into();
         on_scroll_progress(h.clone(), move |p| {
             // the turn happens within the first ~2 screens of the run, regardless of the content height
-            let screens = (h.offset_height() as f64 - viewport_h()) / viewport_h();
-            let vh = p * screens;
+            let (vh, screens) = screens_in(&h, p);
             set_var(&el, "--drive", seg(vh, 0.0, 0.8));
             set_var(&el, "--turn", ease_in_out(seg(vh, 0.8, 1.8)));
             set_var(&el, "--flow", vh);
+            // hand-off: the truck parks its container on the white slot of the ship below, then fades
+            let m = ease_in_out(seg(vh, screens - 1.8, screens - 1.0));
+            set_var(&el, "--move", m);
+            if m > 0.0
+                && let Some((dx, dy, k)) = ship_target(&truck)
+            {
+                set_var(&el, "--mx", dx);
+                set_var(&el, "--my", dy);
+                set_var(&el, "--ms", k);
+            }
+            // road, page and copy fade first so the truck is seen sitting on the ship, then it goes
+            set_var(&h, "--out", seg(vh, screens - 0.9, screens - 0.6));
+            set_var(&h, "--truck-out", seg(vh, screens - 0.6, screens - 0.3));
         });
     });
 
@@ -171,7 +256,7 @@ fn Road() -> impl IntoView {
                         <div class="qa-road-dash qa-road-dash-h"></div>
                         <div class="qa-road-dash qa-road-dash-v"></div>
                     </div>
-                    <div class="qa-road-truck">
+                    <div node_ref=truck class="qa-road-truck">
                         <Img src=asset("img/truck-top_view.avif")/>
                         <Img src=asset("img/container-top_view.avif")/>
                     </div>

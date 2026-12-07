@@ -2,7 +2,7 @@ use leptos::{html, prelude::*};
 
 use super::Img;
 use crate::content::{TESTIMONIALS, WHY, asset};
-use crate::motion::{ease_in_out, observe_intersection, on_scroll_progress, seg, set_var};
+use crate::motion::{after_lead, ease_in_out, observe_intersection, on_scroll_progress, seg, set_var, viewport_h};
 
 #[component]
 pub fn Why() -> impl IntoView {
@@ -12,7 +12,10 @@ pub fn Why() -> impl IntoView {
 
     wrap.on_load(move |wrap| {
         let Some(el) = stick.get_untracked() else { return };
+        let h = wrap.clone();
         on_scroll_progress(wrap, move |p| {
+            // the first screen is spent under the road scene as it fades out
+            let p = after_lead(p, (h.offset_height() as f64 - viewport_h()) / viewport_h());
             set_var(&el, "--zoom", ease_in_out(seg(p, 0.0, 0.42)));
             set_var(&el, "--sail", p);
             set_var(&el, "--cloud", ease_in_out(seg(p, 0.8, 0.98)));
