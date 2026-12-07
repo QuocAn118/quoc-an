@@ -1,0 +1,55 @@
+[package]
+name = "united-carriers"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+leptos = "0.8.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "CanvasRenderingContext2d", "CssStyleDeclaration", "DomRect", "Element", "HtmlCanvasElement",
+  "HtmlElement", "HtmlImageElement", "HtmlMediaElement", "HtmlVideoElement", "IntersectionObserver",
+  "IntersectionObserverEntry", "IntersectionObserverInit", "MediaQueryList", "Performance",
+  "PointerEvent", "ResizeObserver", "ResizeObserverEntry", "Response", "Window", "Document",
+  "DomStringMap", "TextMetrics", "NodeList", "KeyboardEvent", "HtmlSpanElement",
+] }
+console_error_panic_hook = { version = "0.1", optional = true }
+axum = { version = "0.8", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"], optional = true }
+tower-http = { version = "0.6", features = ["compression-br", "compression-gzip", "set-header"], optional = true }
+leptos_axum = { version = "0.8", optional = true }
+
+[features]
+hydrate = ["leptos/hydrate", "dep:console_error_panic_hook"]
+ssr = ["dep:axum", "dep:tokio", "dep:tower-http", "dep:leptos_axum", "leptos/ssr"]
+
+# small wasm: the browser downloads this, so size beats compile time
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+# the symbol-name section is ~2.9 MB of a 3.3 MB wasm: drop it with `wasm-bindgen --remove-name-section`
+# (cargo-leptos runs wasm-opt instead), not `strip`, which also removes the target_features wasm-bindgen reads
+
+[package.metadata.leptos]
+output-name = "united-carriers"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+style-file = "style/main.css"
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+lib-profile-release = "wasm-release"
