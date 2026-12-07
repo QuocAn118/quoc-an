@@ -9,7 +9,7 @@ Single-page site rendered on the server by Leptos 0.8 (axum) and hydrated in the
 - `cargo clippy --features ssr` and `cargo clippy --lib --features hydrate --target wasm32-unknown-unknown`
 
 Windows (GNU toolchain): MinGW-w64 must live in a path without spaces (here `C:\dev\mingw64`, on PATH) and be set as
-`linker` + `CC`/`CXX` in `~/.cargo/config.toml`; gcc breaks when its own install path contains a space.
+`linker` + `CC`/`CXX` in `$CARGO_HOME/config.toml`; gcc breaks when its own install path contains a space.
 
 ## Layout
 - `src/main.rs` — axum server: `/` streams the page, everything else is a static file from `target/site`; adds compression + cache headers.
