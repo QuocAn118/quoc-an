@@ -20,7 +20,6 @@ Windows (GNU toolchain): MinGW-w64 must live in a path without spaces (here `C:\
 - `src/content.rs` — all copy and links.
 - `style/main.css` — the whole stylesheet (reset + fonts + page CSS); class names are the contract with the components.
 - `public/` — static assets served as-is (`sites/quoc-an/{img,frames,fonts,icons,video}`, `vendor/lenis.min.js`).
-- `scripts/build-globe-data.py` — regenerates `public/sites/quoc-an/globe.json`.
 
 ## Rules
 - Rendering runs on the server too: DOM access only inside `NodeRef::on_load`, `motion::on_mount` or event handlers.
