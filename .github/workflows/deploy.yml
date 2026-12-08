@@ -1,0 +1,43 @@
+# Push to main -> build, export "/" as static HTML, deploy to Cloudflare Pages (quoc-an.pages.dev).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: cargo-bins/cargo-binstall@main
+
+      - run: cargo binstall cargo-leptos@0.3.13 --no-confirm
+
+      - run: cargo leptos build --release
+
+      # The site has no server functions, so the streamed "/" page plus target/site is the whole site.
+      - name: Export static site
+        run: |
+          ./target/release/quoc-an &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:3000/ -o index.html && break; sleep 1; done
+          kill %1
+          test -s index.html
+          rm -rf dist && cp -r target/site dist && mv index.html dist/
+
+      - run: npx --yes wrangler@4 pages deploy dist --project-name quoc-an --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
